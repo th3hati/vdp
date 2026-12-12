@@ -1,0 +1,686 @@
+/* ==========================================================================
+   VDP New Year Festive Theme
+   All rules are strictly scoped to :root[data-vdp-new-year='true'].
+   ========================================================================== */
+
+:root[data-vdp-new-year='true'] {
+  --ny-gold: #ffd166;
+  --ny-ice: #7dd3fc;
+  --ny-ruby: #fb7185;
+  --ny-emerald: #6ee7b7;
+  --ny-wire: rgba(148, 197, 225, 0.34);
+
+  /* Cold Arctic Dark-Blue Winter Palette */
+  --bg: #070d16;
+  --surface: #0d1726;
+  --surface-elevated: #122033;
+  --surface-hover: #192b42;
+  --border: rgba(148, 204, 255, 0.14);
+  --border-subtle: rgba(148, 204, 255, 0.08);
+  --white: #edf6ff;
+  --muted: #8aa4bf;
+  --track-bg: rgba(148, 204, 255, 0.18);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'] {
+  --bg: #070d16;
+  --surface: #0d1726;
+  --surface-elevated: #122033;
+  --surface-hover: #192b42;
+  --border: rgba(148, 204, 255, 0.13);
+  --border-subtle: rgba(148, 204, 255, 0.075);
+  --white: #edf6ff;
+  --muted: #8aa4bf;
+  --track-bg: rgba(148, 204, 255, 0.18);
+  --td-accent-bg: #e6f4ff;
+  --td-accent-fg: #07111e;
+  --td-accent-hover: #cbe7ff;
+  --td-glass-bg: rgba(14, 28, 48, 0.42);
+  --td-glass-droplet-bg: rgba(148, 204, 255, 0.1);
+  --td-glass-droplet-hover: rgba(148, 204, 255, 0.19);
+  --td-glass-border: rgba(165, 216, 255, 0.2);
+  --td-glass-specular:
+    inset 0 1px 0 rgba(205, 236, 255, 0.34),
+    inset 0 -1px 0 rgba(125, 211, 252, 0.08),
+    inset 1px 0 0 rgba(186, 230, 253, 0.1),
+    inset -1px 0 0 rgba(186, 230, 253, 0.06);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] {
+  --td-glass-border: rgba(148, 204, 255, 0.14);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-glass-bar,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-glass-bar-surface,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-glass,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-glass-surface {
+  background: linear-gradient(180deg, #101e31 0%, #0b1524 100%) !important;
+  border: 1px solid rgba(148, 204, 255, 0.14) !important;
+  box-shadow:
+    0 12px 32px rgba(2, 8, 20, 0.62),
+    inset 0 1px 0 rgba(186, 230, 253, 0.1) !important;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-account-popover,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-watch-status-menu,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-modal-card,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-preplay-modal,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-fav-modal,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-random-modal,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-profile-modal {
+  background: #0f1c2e !important;
+  border: 1px solid rgba(148, 204, 255, 0.16) !important;
+  box-shadow: 0 22px 54px rgba(2, 8, 20, 0.72) !important;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-search-box {
+  background: #09121f;
+  border: 1px solid rgba(148, 204, 255, 0.14);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-search-box:hover,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-search-box:focus-within {
+  background: #0d192b;
+  border-color: rgba(125, 211, 252, 0.36);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-card-rating,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-continue-ep-badge,
+:root[data-vdp-new-year='true'][data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-profile-feed-badge {
+  background: rgba(7, 15, 28, 0.88);
+}
+
+/* Profile, Auth & Version pages: override hardcoded #111114 / #17171b surfaces */
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-page {
+  background: var(--bg);
+}
+
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-auth-page,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-version-page {
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.09), transparent 48%), var(--bg);
+}
+
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-card,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-stats-strip,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-pill-tabs,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-modal-card,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-wip-card {
+  background: var(--surface);
+  border-color: var(--border-subtle);
+}
+
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-action-pill,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-share-btn,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-dark-btn,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-tabbar-item.active,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-pill-tab.active {
+  background: var(--surface-elevated);
+}
+
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-action-pill:hover,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-share-btn:hover,
+:root[data-vdp-new-year='true']:not([data-jutsu-color='light']) .vdp-profile-dark-btn:hover {
+  background: var(--surface-hover);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu']:not([data-jutsu-color='light']) {
+  --bg: #0a1320;
+  --surface: #0f1c2d;
+  --surface-elevated: #15253a;
+  --surface-hover: #1c314b;
+  --border: #2a4563;
+  --border-subtle: #1e344d;
+  --js-page-bg: #060c15;
+  --js-main-bg: #0c1624;
+  --js-frame-border: #233b56;
+  --js-topbar-grad: linear-gradient(to bottom, #10263f 0%, #1b3857 100%);
+  --js-topbar-border: #2e5278;
+  --js-topbar-text: #c2daf0;
+  --js-topbar-active-bg: linear-gradient(to bottom, #1c3d61 0%, #0f2338 100%);
+  --js-topbar-active-border: #4a78a8;
+  --js-panel-grad: linear-gradient(to bottom, #1a3552 0%, #0f2238 100%);
+  --js-panel-shadow: 2px 2px 4px 0 rgba(3, 10, 22, 0.65);
+  --js-input-bg: #0b1524;
+  --js-input-border: #335375;
+  --js-widget-bg: #112033;
+  --js-widget-shadow: 2px 2px 4px rgba(3, 10, 22, 0.6), inset 1px 1px 1px rgba(125, 211, 252, 0.14);
+  --js-card-bg: #132338;
+  --js-nav-pill-bg: #5b8ab8;
+  --js-nav-pill-text: #07111e;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] {
+  --js-page-bg: #dcebf7;
+  --js-frame-border: #9fc2e0;
+  --js-topbar-grad: linear-gradient(to bottom, #4f8bc2 0%, #346ea6 100%);
+  --js-topbar-border: #2a5a8a;
+  --js-topbar-text: #edf6ff;
+  --js-panel-grad: linear-gradient(to bottom, #4b86bd 0%, #346ea6 100%);
+}
+
+/* ─── 1. Non-interactive Overlay (Snowfall + Top Frost Glow) ─── */
+:root[data-vdp-new-year='true'] .vdp-ny-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 44;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 86% 300px at 50% -40px,
+    rgba(56, 189, 248, 0.11) 0%,
+    rgba(125, 211, 252, 0.04) 48%,
+    transparent 76%
+  );
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-ny-overlay {
+  background: radial-gradient(
+    ellipse 82% 220px at 50% -40px,
+    rgba(56, 189, 248, 0.1) 0%,
+    rgba(250, 204, 21, 0.03) 48%,
+    transparent 74%
+  );
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* ─── 2. Top Holiday Garland (Under Top Menu Bar) ─── */
+:root[data-vdp-new-year='true'] .vdp-home-header {
+  overflow: visible;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-garland {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 26px;
+  right: 26px;
+  height: 38px;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-garland.is-jutsu {
+  top: calc(100% - 1px);
+  left: 12px;
+  right: 12px;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-garland-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  display: block;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-cord-shadow {
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  transform: translateY(1.5px);
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-cord-main {
+  stroke: #1b2d24;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-cord-twist {
+  stroke: rgba(74, 110, 90, 0.72);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-ny-cord-shadow {
+  stroke: rgba(0, 0, 0, 0.22);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-ny-cord-main {
+  stroke: #1f3a2c;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-ny-cord-twist {
+  stroke: rgba(58, 97, 75, 0.85);
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb-anchor {
+  position: absolute;
+  transform: translateX(-50%) rotate(var(--ny-tilt, 0deg));
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb-clip {
+  width: 3px;
+  height: 2.5px;
+  background: #14221b;
+  border-radius: 1px;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb-socket {
+  width: 6.5px;
+  height: 6px;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #101c16 0%, #274234 45%, #122019 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 224, 150, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb {
+  position: relative;
+  width: 8.5px;
+  height: 14px;
+  margin-top: -0.5px;
+  border-radius: 42% 42% 50% 50% / 30% 30% 70% 70%;
+  animation-name: vdpNyBulbTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, filter;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb-anchor.is-steady .vdp-ny-bulb {
+  animation: none;
+  opacity: 0.96;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb-filament {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: 2.4px;
+  height: 5.5px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(255, 252, 238, 0.94);
+  filter: blur(0.6px);
+  pointer-events: none;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb-glint {
+  position: absolute;
+  left: 1.7px;
+  top: 3px;
+  width: 1.8px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.08));
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb.is-warm {
+  background: radial-gradient(circle at 46% 42%, #fff7d6 0%, #ffca58 48%, #e07a16 100%);
+  box-shadow:
+    0 0 5px rgba(255, 214, 120, 0.95),
+    0 0 13px rgba(255, 178, 56, 0.55),
+    0 4px 24px rgba(255, 165, 45, 0.28);
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb.is-ruby {
+  background: radial-gradient(circle at 46% 42%, #ffe4ea 0%, #ff5475 50%, #b81438 100%);
+  box-shadow:
+    0 0 5px rgba(255, 105, 135, 0.9),
+    0 0 13px rgba(244, 63, 94, 0.52),
+    0 4px 22px rgba(225, 29, 72, 0.26);
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb.is-ice {
+  background: radial-gradient(circle at 46% 42%, #eff9ff 0%, #5cc8ff 50%, #0277bd 100%);
+  box-shadow:
+    0 0 5px rgba(125, 211, 252, 0.92),
+    0 0 13px rgba(56, 189, 248, 0.52),
+    0 4px 22px rgba(14, 165, 233, 0.26);
+}
+
+:root[data-vdp-new-year='true'] .vdp-ny-bulb.is-emerald {
+  background: radial-gradient(circle at 46% 42%, #e8fff5 0%, #3ee09c 50%, #047857 100%);
+  box-shadow:
+    0 0 5px rgba(110, 231, 183, 0.9),
+    0 0 13px rgba(16, 185, 129, 0.5),
+    0 4px 22px rgba(5, 150, 105, 0.24);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-ny-bulb.is-warm {
+  background: radial-gradient(circle at 44% 40%, #fffbeb 0%, #f59e0b 55%, #b45309 100%);
+  box-shadow: 0 0 4px rgba(245, 158, 11, 0.65), 0 2px 10px rgba(217, 119, 6, 0.28);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-ny-bulb.is-ruby {
+  background: radial-gradient(circle at 44% 40%, #fff1f2 0%, #f43f5e 55%, #be123c 100%);
+  box-shadow: 0 0 4px rgba(244, 63, 94, 0.65), 0 2px 10px rgba(225, 29, 72, 0.28);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-ny-bulb.is-ice {
+  background: radial-gradient(circle at 44% 40%, #f0f9ff 0%, #0ea5e9 55%, #0369a1 100%);
+  box-shadow: 0 0 4px rgba(14, 165, 233, 0.65), 0 2px 10px rgba(2, 132, 199, 0.28);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-ny-bulb.is-emerald {
+  background: radial-gradient(circle at 44% 40%, #ecfdf5 0%, #10b981 55%, #047857 100%);
+  box-shadow: 0 0 4px rgba(16, 185, 129, 0.65), 0 2px 10px rgba(5, 150, 105, 0.28);
+}
+
+@keyframes vdpNyBulbTwinkle {
+  0%,
+  100% {
+    opacity: 0.78;
+    filter: brightness(0.92);
+  }
+  35% {
+    opacity: 1;
+    filter: brightness(1.16);
+  }
+  58% {
+    opacity: 0.86;
+    filter: brightness(0.98);
+  }
+  80% {
+    opacity: 0.98;
+    filter: brightness(1.1);
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-vdp-new-year='true'] .vdp-ny-garland {
+    left: 16px;
+    right: 16px;
+  }
+
+  :root[data-vdp-new-year='true'] .vdp-ny-bulb-anchor:nth-of-type(even) {
+    display: none;
+  }
+
+  :root[data-vdp-new-year='true'] .vdp-ny-bulb {
+    width: 7px;
+    height: 11.5px;
+  }
+
+  :root[data-vdp-new-year='true'] .vdp-ny-bulb-socket {
+    width: 5.5px;
+    height: 5px;
+  }
+}
+
+/* ─── 3. Santa Hat Accent on Logos ─── */
+:root[data-vdp-new-year='true'] .vdp-sidebar-logo-mark {
+  position: relative;
+  overflow: visible;
+}
+
+:root[data-vdp-new-year='true'] .vdp-sidebar-logo-mark::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 32px;
+  height: 22px;
+  pointer-events: none;
+  transform: rotate(-3deg);
+  transform-origin: bottom center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 24'%3E%3Cpath d='M4 17 C7 5, 18 1, 28 8 C26 11, 24 14, 24 17 Z' fill='%23dc2626'/%3E%3Cpath d='M6 16 C9 7, 17 3, 25 8 C19 6, 12 9, 8 16 Z' fill='%23ef4444' opacity='0.78'/%3E%3Crect x='2' y='15.5' width='24' height='5.5' rx='2.75' fill='%23f8fafc'/%3E%3Ccircle cx='29.5' cy='9.5' r='3.3' fill='%23f8fafc'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-1 {
+  position: relative;
+  display: inline-block;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-1::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -6px;
+  width: 24px;
+  height: 20px;
+  pointer-events: none;
+  transform: rotate(-15deg);
+  transform-origin: bottom center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26'%3E%3Cpath d='M4 19 C7 7, 17 2, 26 9 C24 12, 22 15, 22 19 Z' fill='%23dc2626'/%3E%3Cpath d='M5 18 C8 9, 16 4, 23 9 C17 7, 10 10, 7 18 Z' fill='%23ef4444' opacity='0.78'/%3E%3Crect x='2' y='17' width='22' height='5.5' rx='2.75' fill='%23f8fafc'/%3E%3Ccircle cx='27' cy='10' r='3.4' fill='%23f8fafc'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.32));
+}
+
+/* Hidden 0x0 SVG filter definitions (never display:none so url(#frost) resolves) */
+.vdp-ny-frost-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ─── 4. Crystalline Frost Edge Texture (Header, Search Box & Aside) ─── */
+
+/* Keep header & sidebar text/icons strictly above the frost pseudo-element */
+:root[data-vdp-new-year='true'] .vdp-glass-bar-surface > .vdp-glass-surface-content,
+:root[data-vdp-new-year='true'] .vdp-sidebar-glass-surface > .vdp-glass-surface-content {
+  z-index: 2;
+}
+
+/* Search box stacking context + subtle cold icy underlay */
+:root[data-vdp-new-year='true'] .vdp-search-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset 0 0 12px rgba(230, 246, 255, 0.09),
+    inset 0 0 0 1px rgba(230, 246, 255, 0.14) !important;
+}
+
+:root[data-vdp-new-year='true'] .vdp-search-box > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Subtle cold edge underlay on header & aside */
+:root[data-vdp-new-year='true'] .vdp-glass-bar-surface,
+:root[data-vdp-new-year='true'] .vdp-sidebar-glass-surface {
+  box-shadow:
+    0 12px 32px rgba(2, 8, 20, 0.62),
+    inset 0 0 16px rgba(230, 246, 255, 0.08),
+    inset 0 0 0 1px rgba(230, 246, 255, 0.14) !important;
+}
+
+/* Shared SVG frost texture layer (below text, above dark-blue background) */
+:root[data-vdp-new-year='true'] .vdp-glass-bar-surface::before,
+:root[data-vdp-new-year='true'] .vdp-search-box::before,
+:root[data-vdp-new-year='true'] .vdp-sidebar-glass.vdp-sidebar-glass-surface.vdp-glass-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  display: block !important;
+  /* Minimal fill ensures Chromium always evaluates url(#frost) */
+  background: rgba(230, 246, 255, 0.01);
+  filter: url(#frost);
+  opacity: 0.88;
+}
+
+/* Keep aside frost aligned to visible area in docked mode (margin-left: -140px) */
+:root[data-vdp-new-year='true'] .vdp-sidebar-glass.vdp-sidebar-glass-surface.vdp-glass-surface::after {
+  left: 140px;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-menu-layout='floating'] .vdp-sidebar-glass.vdp-sidebar-glass-surface.vdp-glass-surface::after {
+  left: 0;
+}
+
+/* Header edge mask: maximum frost right at the rim with rapid ~12–18px inward falloff */
+:root[data-vdp-new-year='true'] .vdp-glass-bar-surface::before {
+  opacity: 0.88;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 3px, rgba(0, 0, 0, 0.25) 10px, transparent 18px),
+    linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.86) 3px, rgba(0, 0, 0, 0.28) 10px, transparent 18px),
+    linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.82) 5px, rgba(0, 0, 0, 0.3) 14px, transparent 36px),
+    linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.88) 6px, rgba(0, 0, 0, 0.34) 16px, transparent 42px),
+    radial-gradient(ellipse 90px 44px at 100% 0%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.28) 52%, transparent 100%),
+    radial-gradient(ellipse 75px 40px at 0% 100%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.22) 52%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 3px, rgba(0, 0, 0, 0.25) 10px, transparent 18px),
+    linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.86) 3px, rgba(0, 0, 0, 0.28) 10px, transparent 18px),
+    linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.82) 5px, rgba(0, 0, 0, 0.3) 14px, transparent 36px),
+    linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.88) 6px, rgba(0, 0, 0, 0.34) 16px, transparent 42px),
+    radial-gradient(ellipse 90px 44px at 100% 0%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.28) 52%, transparent 100%),
+    radial-gradient(ellipse 75px 40px at 0% 100%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.22) 52%, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+/* Search pill edge mask: inset -1px rim frost, clean center for text */
+:root[data-vdp-new-year='true'] .vdp-search-box::before {
+  inset: -1px;
+  opacity: 0.86;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.78) 2px, rgba(0, 0, 0, 0.22) 8px, transparent 14px),
+    linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.82) 2px, rgba(0, 0, 0, 0.24) 8px, transparent 14px),
+    linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.82) 4px, rgba(0, 0, 0, 0.28) 13px, transparent 28px),
+    linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.88) 5px, rgba(0, 0, 0, 0.32) 15px, transparent 34px);
+  mask-image:
+    linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.78) 2px, rgba(0, 0, 0, 0.22) 8px, transparent 14px),
+    linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.82) 2px, rgba(0, 0, 0, 0.24) 8px, transparent 14px),
+    linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.82) 4px, rgba(0, 0, 0, 0.28) 13px, transparent 28px),
+    linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.88) 5px, rgba(0, 0, 0, 0.32) 15px, transparent 34px);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+/* Aside edge mask: dense rim frost + compact corner accents */
+:root[data-vdp-new-year='true'] .vdp-sidebar-glass.vdp-sidebar-glass-surface.vdp-glass-surface::after {
+  opacity: 0.84;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.8) 4px, rgba(0, 0, 0, 0.24) 12px, transparent 22px),
+    linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.84) 4px, rgba(0, 0, 0, 0.26) 12px, transparent 22px),
+    linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.82) 4px, rgba(0, 0, 0, 0.24) 11px, transparent 20px),
+    linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.7) 3px, rgba(0, 0, 0, 0.18) 9px, transparent 16px),
+    radial-gradient(ellipse 80px 68px at 100% 0%, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.22) 54%, transparent 100%),
+    radial-gradient(ellipse 80px 68px at 100% 100%, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.22) 54%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.8) 4px, rgba(0, 0, 0, 0.24) 12px, transparent 22px),
+    linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.84) 4px, rgba(0, 0, 0, 0.26) 12px, transparent 22px),
+    linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.82) 4px, rgba(0, 0, 0, 0.24) 11px, transparent 20px),
+    linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.7) 3px, rgba(0, 0, 0, 0.18) 9px, transparent 16px),
+    radial-gradient(ellipse 80px 68px at 100% 0%, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.22) 54%, transparent 100%),
+    radial-gradient(ellipse 80px 68px at 100% 100%, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.22) 54%, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+/* ─── 5. Subtle Winter Accents on Header & Cards ─── */
+:root[data-vdp-new-year='true'] .vdp-glass-bar {
+  border-color: rgba(186, 230, 253, 0.2);
+}
+
+:root[data-vdp-new-year='true'] .vdp-sidebar-logo:hover .vdp-sidebar-logo-mark {
+  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.45));
+}
+
+:root[data-vdp-new-year='true'] .vdp-card:hover {
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(186, 230, 253, 0.24),
+    0 0 18px rgba(125, 211, 252, 0.12);
+}
+
+:root[data-vdp-new-year='true'][data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-card:hover {
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+/* Light crystalline rim & corner frost on movie cards (GPU-cached, zero scroll lag) */
+:root[data-vdp-new-year='true'] .vdp-card-poster-wrap::after,
+:root[data-vdp-new-year='true'] .vdp-continue-poster-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.54;
+  transition: opacity 0.2s ease;
+  box-shadow:
+    inset 0 0 0 1px rgba(230, 246, 255, 0.22),
+    inset 0 0 12px rgba(210, 238, 255, 0.12);
+  background-image:
+    /* Top-right & top-edge delicate frost crystals + micro-speckles */
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg stroke='%23eef8ff' stroke-linecap='round' fill='none'%3E%3Cpath d='M120 0 L84 26 M102 12 L94 4 M96 17 L108 21 M120 12 L92 42 M108 24 L116 32 M104 0 L74 16 M88 7 L80 2 M120 28 L102 52' stroke-width='0.65' opacity='0.52'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='115' cy='5' r='1.1' opacity='0.82'/%3E%3Ccircle cx='109' cy='10' r='0.8' opacity='0.72'/%3E%3Ccircle cx='116' cy='15' r='0.95' opacity='0.74'/%3E%3Ccircle cx='102' cy='5' r='0.75' opacity='0.68'/%3E%3Ccircle cx='95' cy='13' r='0.85' opacity='0.58'/%3E%3Ccircle cx='112' cy='23' r='0.8' opacity='0.62'/%3E%3Ccircle cx='104' cy='29' r='0.65' opacity='0.5'/%3E%3Ccircle cx='88' cy='8' r='0.7' opacity='0.52'/%3E%3Ccircle cx='78' cy='5' r='0.6' opacity='0.44'/%3E%3Ccircle cx='116' cy='34' r='0.75' opacity='0.52'/%3E%3Ccircle cx='111' cy='43' r='0.6' opacity='0.4'/%3E%3Ccircle cx='66' cy='4' r='0.55' opacity='0.34'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Bottom-left & bottom-edge delicate frost crystals + micro-speckles */
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg stroke='%23eef8ff' stroke-linecap='round' fill='none'%3E%3Cpath d='M0 120 L34 94 M16 108 L24 116 M22 103 L10 99 M0 106 L28 78 M12 94 L4 86 M16 120 L46 104 M0 88 L18 68' stroke-width='0.65' opacity='0.48'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='5' cy='115' r='1.1' opacity='0.8'/%3E%3Ccircle cx='12' cy='109' r='0.8' opacity='0.7'/%3E%3Ccircle cx='5' cy='104' r='0.9' opacity='0.72'/%3E%3Ccircle cx='19' cy='115' r='0.75' opacity='0.64'/%3E%3Ccircle cx='27' cy='108' r='0.8' opacity='0.54'/%3E%3Ccircle cx='8' cy='95' r='0.75' opacity='0.56'/%3E%3Ccircle cx='16' cy='88' r='0.65' opacity='0.46'/%3E%3Ccircle cx='35' cy='114' r='0.65' opacity='0.44'/%3E%3Ccircle cx='48' cy='116' r='0.55' opacity='0.34'/%3E%3Ccircle cx='5' cy='82' r='0.65' opacity='0.42'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Subtle corner frost sheen */
+    radial-gradient(ellipse 68px 54px at 100% 0%, rgba(230, 246, 255, 0.24) 0%, rgba(186, 230, 253, 0.06) 52%, transparent 80%),
+    radial-gradient(ellipse 64px 52px at 0% 100%, rgba(230, 246, 255, 0.2) 0%, rgba(186, 230, 253, 0.05) 52%, transparent 80%);
+  background-repeat: no-repeat;
+  background-position: top right, bottom left, center, center;
+  background-size: 92px 92px, 92px 92px, 100% 100%, 100% 100%;
+}
+
+:root[data-vdp-new-year='true'] .vdp-card:hover .vdp-card-poster-wrap::after,
+:root[data-vdp-new-year='true'] .vdp-continue-card:hover .vdp-continue-poster-wrap::after {
+  opacity: 0.82;
+  box-shadow:
+    inset 0 0 0 1px rgba(230, 246, 255, 0.36),
+    inset 0 0 16px rgba(186, 230, 253, 0.18);
+}
+
+/* ─── 6. Lite Mode (potatoMode) & Reduced Motion ─── */
+/* Disable frost overlays in Lite Mode for low-end devices */
+:root[data-vdp-new-year='true'][data-vdp-potato='true'] .vdp-glass-bar-surface::before,
+:root[data-vdp-new-year='true'][data-vdp-potato='true'] .vdp-search-box::before,
+:root[data-vdp-new-year='true'][data-vdp-potato='true'] .vdp-sidebar-glass.vdp-sidebar-glass-surface.vdp-glass-surface::after,
+:root[data-vdp-new-year='true'][data-vdp-potato='true'] .vdp-card-poster-wrap::after,
+:root[data-vdp-new-year='true'][data-vdp-potato='true'] .vdp-continue-poster-wrap::after {
+  display: none !important;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-potato='true'] .vdp-ny-snow-canvas {
+  display: none !important;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-potato='true'] .vdp-ny-bulb,
+:root[data-vdp-new-year='true'] .vdp-ny-garland.is-static .vdp-ny-bulb {
+  animation: none !important;
+  box-shadow: none !important;
+  opacity: 0.92;
+  filter: none;
+}
+
+:root[data-vdp-new-year='true'][data-vdp-potato='true'] .vdp-sidebar-logo-mark::after,
+:root[data-vdp-new-year='true'][data-vdp-potato='true'][data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-1::after {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-vdp-new-year='true'] .vdp-ny-snow-canvas {
+    display: none !important;
+  }
+
+  :root[data-vdp-new-year='true'] .vdp-ny-bulb {
+    animation: none !important;
+    box-shadow: none !important;
+    opacity: 0.92;
+    filter: none;
+  }
+}

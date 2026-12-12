@@ -1,0 +1,51 @@
+services:
+  vdp-api:
+    build: .
+    container_name: vdp-api
+    restart: unless-stopped
+    environment:
+      PORT: "3001"
+      TORBOX_API_KEY: "${TORBOX_API_KEY}"
+      TMDB_API_KEY: "${TMDB_API_KEY:-}"
+      FFMPEG_THREADS: "${FFMPEG_THREADS:-2}"
+      DIRECT_REDIRECT: "${DIRECT_REDIRECT:-1}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-https://vdp.thehati.com,https://vdp-thehati.web.app,https://vdp-thehati.firebaseapp.com,http://localhost:3005,http://127.0.0.1:3005}"
+      MAX_FFMPEG_CONCURRENCY: "${MAX_FFMPEG_CONCURRENCY:-3}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+      TELEGRAM_CHAT_ID: "${TELEGRAM_CHAT_ID:-}"
+      JACRED_API_URL: "${JACRED_API_URL:-https://jr.maxvol.pro}"
+      KODIK_API_TOKEN: "${KODIK_API_TOKEN:-}"
+      SUBDL_API_KEY: "${SUBDL_API_KEY:-}"
+      WYZIE_API_KEY: "${WYZIE_API_KEY:-}"
+    volumes:
+      - vdp_cache:/app/.cache
+      - vdp_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: vdp-caddy
+    restart: unless-stopped
+    depends_on:
+      vdp-api:
+        condition: service_healthy
+    environment:
+      VDP_API_DOMAIN: "${VDP_API_DOMAIN}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  vdp_cache:
+  vdp_data:
+  caddy_data:
+  caddy_config:

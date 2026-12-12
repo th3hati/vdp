@@ -1,0 +1,1332 @@
+/* ==========================================================================
+   VDP Jut.su Theme (:root[data-vdp-theme='jutsu'])
+   Faithful replication of https://jut.su/ (Dark & Light modes)
+   ========================================================================== */
+
+:root[data-vdp-theme='jutsu'] {
+  --bg: #1f1f1f;
+  --surface: #272b28;
+  --surface-elevated: #363a37;
+  --surface-hover: #3f4641;
+  --border: #4e5b4f;
+  --border-subtle: #3c4c40;
+  --white: #cdcdd3;
+  --muted: #979797;
+  --track-bg: rgba(172, 202, 166, 0.22);
+  --font-sans: Tahoma, Verdana, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: Verdana, Tahoma, sans-serif;
+
+  /* Jut.su Dark Palette */
+  --js-page-bg: #141715;
+  --js-main-bg: #1f1f1f;
+  --js-frame-border: #3c4c40;
+  --js-text: #cdcdd3;
+  --js-heading: #cdcdd4;
+  --js-muted: #a7a7a7;
+  --js-link: #bee6c3;
+  --js-accent: #accaa6;
+  --js-rule: #8ca38f;
+  --js-topbar-grad: linear-gradient(to bottom, #1c341c 0%, #334633 100%);
+  --js-topbar-border: #515b3b;
+  --js-topbar-text: #b0c0b2;
+  --js-topbar-active-bg: linear-gradient(to bottom, #2a472a 0%, #172717 100%);
+  --js-topbar-active-border: #6b7d50;
+  --js-panel-grad: linear-gradient(to bottom, #334633 0%, #1c341c 100%);
+  --js-panel-shadow: 2px 2px 3px 0 #394439;
+  --js-login-grad: linear-gradient(to bottom, #394129 0%, #585f4b 100%);
+  --js-login-shadow: 0 0 1px 1px #4f5e33;
+  --js-login-text: #e2e8d8;
+  --js-input-bg: #2e332f;
+  --js-input-border: #7c817e;
+  --js-input-text: #b0c0b2;
+  --js-input-shadow: 1px 1px 1px #1f1f1f, inset 1px 1px 1px #606661;
+  --js-submit-grad: linear-gradient(to bottom, #3d4629 0%, #272b1e 100%);
+  --js-submit-border: #4e5b33;
+  --js-submit-text: #cdcdd3;
+  --js-circle-bg: #212722;
+  --js-circle-text: #b0c0b2;
+  --js-circle-hover: #35413a;
+  --js-widget-bg: #363a37;
+  --js-widget-shadow: 2px 2px 3px #535f53, inset 1px 1px 1px #535f53;
+  --js-nav-text: #b6b6bd;
+  --js-nav-pill-bg: #889b88;
+  --js-nav-pill-text: #1f1f1f;
+  --js-nav-divider: #5c675e;
+  --js-card-bg: #35413a;
+  --js-card-alt-bg: #492e32;
+  --js-card-title: #d9d9d9;
+  --js-card-meta: #a7a7a7;
+  --js-media-stripe: #4f6040;
+  --js-media-line: #535353;
+  --js-btn-green-bg: #9aa777;
+  --js-btn-green-hover: #a1b866;
+  --js-btn-green-text: #1f1f1f;
+  --js-btn-black-bg: #b2b5b8;
+  --js-btn-black-hover: #cecfd0;
+  --js-btn-black-text: #1f1f1f;
+  --js-footer-grad: linear-gradient(to bottom, #1f1f1f 0%, #263327 42%, #1c341c 100%);
+  --js-footer-link: #b0c0b2;
+  --js-footer-glow: 1px 1px 2px #000;
+  --js-poster-ring: rgba(102, 107, 102, 0.85);
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] {
+  --bg: #ffffff;
+  --surface: #f5f9e8;
+  --surface-elevated: #eef5cd;
+  --surface-hover: #e2eeaf;
+  --border: #c5d18c;
+  --border-subtle: #d8e5a7;
+  --white: #2c2c2c;
+  --muted: #5b5b5b;
+  --track-bg: rgba(129, 168, 52, 0.2);
+
+  /* Jut.su Light Palette */
+  --js-page-bg: #e7f0d3;
+  --js-main-bg: #ffffff;
+  --js-frame-border: #96c461;
+  --js-text: #434343;
+  --js-heading: #434343;
+  --js-muted: #6d6d6d;
+  --js-link: #75ab0e;
+  --js-accent: #81a834;
+  --js-rule: #acce0d;
+  --js-topbar-grad: linear-gradient(to bottom, #9bc76c 0%, #c3e062 100%);
+  --js-topbar-border: #9dc86c;
+  --js-topbar-text: #4d6a2e;
+  --js-topbar-active-bg: linear-gradient(to bottom, #e5f3ba 0%, #c7e272 100%);
+  --js-topbar-active-border: #8eb857;
+  --js-panel-grad: linear-gradient(to bottom, #c6e262 0%, #95c361 100%);
+  --js-panel-shadow: 2px 2px 3px 0 #bbd487;
+  --js-login-grad: linear-gradient(to bottom, #adc879 0%, #b2cc7c 100%);
+  --js-login-shadow: 0 0 1px 1px #9ab865;
+  --js-login-text: #2e4214;
+  --js-input-bg: #d9f1a7;
+  --js-input-border: #a0b771;
+  --js-input-text: #5d7637;
+  --js-input-shadow: 1px 1px 1px #96ad65, inset 1px 1px 1px #ffffff;
+  --js-submit-grad: linear-gradient(to bottom, #d7efa7 0%, #a7c071 100%);
+  --js-submit-border: #8ea65c;
+  --js-submit-text: #465d24;
+  --js-circle-bg: #d9f1a7;
+  --js-circle-text: #4d7d41;
+  --js-circle-hover: #eef5cd;
+  --js-widget-bg: #eef5cd;
+  --js-widget-shadow: 2px 2px 3px #bddc62, inset 1px 1px 1px #bddc62;
+  --js-nav-text: #4f4f4f;
+  --js-nav-pill-bg: #98bc1f;
+  --js-nav-pill-text: #ffffff;
+  --js-nav-divider: #c5d18c;
+  --js-card-bg: #d9efc9;
+  --js-card-alt-bg: #ffdeca;
+  --js-card-title: #2c2c2c;
+  --js-card-meta: #5b5b5b;
+  --js-media-stripe: #83ae60;
+  --js-media-line: #dddddd;
+  --js-btn-green-bg: #9dc532;
+  --js-btn-green-hover: #bde74c;
+  --js-btn-green-text: #4c6802;
+  --js-btn-black-bg: #3f464c;
+  --js-btn-black-hover: #505458;
+  --js-btn-black-text: #ffffff;
+  --js-footer-grad: linear-gradient(to bottom, #ffffff 0%, #e5f2bc 48%, #b9dc66 100%);
+  --js-footer-link: #4d7d41;
+  --js-footer-glow: 1px 1px 2px #ffffff;
+  --js-poster-ring: rgba(172, 206, 13, 0.85);
+}
+
+/* Base Body & Fixed Atmospheric Flank Backdrop */
+:root[data-vdp-theme='jutsu'] body,
+:root[data-vdp-theme='jutsu'] #root,
+:root[data-vdp-theme='jutsu'] .vdp-app {
+  background: var(--js-page-bg);
+  color: var(--js-text);
+  font-family: var(--font-sans);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-home {
+  position: relative;
+  background: var(--js-page-bg);
+  color: var(--js-text);
+  overflow-x: hidden;
+  padding-bottom: 32px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.28;
+  filter: saturate(1.15) contrast(1.05);
+  pointer-events: none;
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-page-backdrop {
+  opacity: 0.2;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-page-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 960px 100% at 50% 35%,
+    rgba(20, 23, 21, 0.55) 0%,
+    rgba(20, 23, 21, 0.35) 55%,
+    rgba(12, 16, 13, 0.82) 100%
+  );
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-page-backdrop::after {
+  background: radial-gradient(
+    ellipse 960px 100% at 50% 35%,
+    rgba(231, 240, 211, 0.4) 0%,
+    rgba(231, 240, 211, 0.65) 100%
+  );
+}
+
+/* ─── 1. Top Green Navigation Bar (.jutsu-top-bar) ─── */
+
+:root[data-vdp-theme='jutsu'] .jutsu-chrome-top {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-top-bar {
+  width: 100%;
+  height: 70px;
+  background: var(--js-topbar-grad);
+  border-bottom: 1px solid var(--js-topbar-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-top-bar-inner {
+  max-width: 1010px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  position: relative;
+  gap: 8px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-moon-btn {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-moon-btn:hover {
+  transform: translateY(-50%) scale(1.1) rotate(-8deg);
+  filter: drop-shadow(0 0 8px rgba(216, 180, 254, 0.7));
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-moon-svg {
+  width: 38px;
+  height: 38px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-top-nav {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  margin-left: 56px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-top-nav::-webkit-scrollbar {
+  display: none;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-top-nav-link {
+  min-width: 88px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 16px;
+  font: 13px/1 Tahoma, Verdana, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--js-topbar-text);
+  border-radius: 0 0 10px 10px;
+  position: relative;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-top-nav-link:hover,
+:root[data-vdp-theme='jutsu'] .jutsu-top-nav-link.active {
+  background: var(--js-topbar-active-bg);
+  color: #ffffff;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28), inset 0 -2px 0 var(--js-topbar-active-border);
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-top-nav-link:hover,
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-top-nav-link.active {
+  color: #2f4a14;
+}
+
+/* ─── 2. Logo Banner (.jutsu-logo-banner) ─── */
+
+:root[data-vdp-theme='jutsu'] .jutsu-logo-banner {
+  max-width: 1010px;
+  min-height: 138px;
+  margin: 0 auto;
+  padding: 18px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-chrome-top.is-compact .jutsu-logo-banner {
+  min-height: 104px;
+  padding: 12px 16px 8px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-logo-wordmark-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  transition: transform 0.18s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-logo-wordmark-btn:hover {
+  transform: scale(1.02);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-logo-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-logo-letters {
+  font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', Tahoma, sans-serif;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: baseline;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-chrome-top.is-compact .jutsu-logo-letters {
+  font-size: 42px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-logo-letters > span {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.88);
+  paint-order: stroke fill;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-1 { color: #b8bec6; }
+:root[data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-2 { color: #39a0ed; }
+:root[data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-3 { color: #8bc34a; }
+:root[data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-dot { color: #e2e8f0; margin: 0 1px; }
+:root[data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-4 { color: #e53935; }
+:root[data-vdp-theme='jutsu'] .jutsu-logo-letters .jl-5 { color: #d81b60; }
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-logo-letters {
+  filter: drop-shadow(0 2px 3px rgba(38, 62, 16, 0.35));
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-logo-letters > span {
+  -webkit-text-stroke: 2px rgba(42, 62, 20, 0.72);
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-logo-letters .jl-1 { color: #5c6670; }
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-logo-letters .jl-dot { color: #475569; }
+
+:root[data-vdp-theme='jutsu'] .jutsu-hand-seal {
+  width: 40px;
+  height: 44px;
+  color: #e5e7eb;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-hand-seal {
+  color: #364d1c;
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.8));
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-logo-slogan {
+  font-size: 13px;
+  color: #cccccc;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  letter-spacing: 0.02em;
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .jutsu-logo-slogan {
+  color: #3c5420;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* Top-Right Docked Notice Card (.notice_top2.notice_cont) */
+:root[data-vdp-theme='jutsu'] .jutsu-notice-card {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  max-width: 248px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  background: var(--js-widget-bg);
+  box-shadow: var(--js-widget-shadow);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: filter 0.16s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-notice-card:hover {
+  filter: brightness(1.07);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-notice-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--js-muted);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-notice-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--js-nav-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-notice-card:hover .jutsu-notice-title {
+  color: var(--js-accent);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-notice-meta {
+  font-size: 11px;
+  color: var(--js-accent);
+}
+
+/* ─── 3. Overhanging Green Info / Search Panel (.jutsu-info-panel) ─── */
+
+:root[data-vdp-theme='jutsu'] .jutsu-info-panel {
+  max-width: 1020px;
+  width: min(1020px, calc(100% - 8px));
+  box-sizing: border-box;
+  min-height: 75px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--js-panel-grad);
+  box-shadow: var(--js-panel-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 22;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-info-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-login-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  background: var(--js-login-grad);
+  box-shadow: var(--js-login-shadow), 0 2px 5px rgba(0, 0, 0, 0.35);
+  color: var(--js-login-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-login-circle:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-login-main {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-login-sub {
+  font-size: 9px;
+  opacity: 0.86;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-form {
+  flex: 1;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-input {
+  width: 100%;
+  height: 35px;
+  padding: 0 32px 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--js-input-border);
+  background: var(--js-input-bg);
+  color: var(--js-input-text);
+  box-shadow: var(--js-input-shadow);
+  font: 15px/1.3 Verdana, Tahoma, sans-serif;
+  outline: none;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-input::placeholder {
+  color: var(--js-muted);
+  opacity: 0.78;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-clear {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: var(--js-input-text);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 2px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-submit {
+  min-width: 86px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1px solid var(--js-submit-border);
+  background: var(--js-submit-grad);
+  color: var(--js-submit-text);
+  font: 13px/1 Verdana, Tahoma, sans-serif;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-submit:hover {
+  filter: brightness(1.12);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-filter-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--js-submit-border);
+  background: var(--js-submit-grad);
+  color: var(--js-submit-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-search-filter-btn:hover {
+  filter: brightness(1.12);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-info-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--js-submit-border);
+  background: var(--js-circle-bg);
+  color: var(--js-circle-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-circle-btn:hover {
+  background: var(--js-circle-hover);
+  transform: scale(1.06);
+}
+
+/* ─── 4. Centered 1010px 2-Column Main Wrapper (Content Left + Sidebar Right) ─── */
+
+:root[data-vdp-theme='jutsu'] .vdp-home-layout {
+  position: relative;
+  z-index: 10;
+  max-width: 1010px;
+  width: min(1010px, calc(100% - 16px));
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 12px 0 0;
+  background: var(--js-main-bg);
+  border-left: 3px solid var(--js-frame-border);
+  border-right: 3px solid var(--js-frame-border);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 0;
+  min-height: calc(100vh - 340px);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-sidebar {
+  position: static !important;
+  width: 262px !important;
+  min-width: 262px !important;
+  height: auto !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  padding: 4px 10px 18px 8px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-home-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-home-container {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 4px 14px 16px !important;
+}
+
+/* Sidebar Widgets (.widget) */
+:root[data-vdp-theme='jutsu'] .jutsu-sidebar-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-widget {
+  background: var(--js-widget-bg);
+  box-shadow: var(--js-widget-shadow);
+  border-radius: 10px;
+  padding: 10px 10px 12px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-widget-title {
+  margin: 0 0 10px;
+  padding: 0 4px 6px;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--js-heading);
+  border-bottom: 1px solid var(--js-rule);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-widget-title span {
+  color: var(--js-accent);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-site-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-nav-item {
+  display: block;
+  width: calc(100% + 10px);
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 6px 10px 6px 18px;
+  font: 14px/1.35 Verdana, Tahoma, sans-serif;
+  color: var(--js-nav-text);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 15px 0 0 15px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-nav-item:hover,
+:root[data-vdp-theme='jutsu'] .jutsu-nav-item.active {
+  background: var(--js-nav-pill-bg);
+  color: var(--js-nav-pill-text);
+  font-weight: 600;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-nav-divider {
+  height: 1px;
+  background: var(--js-nav-divider);
+  margin: 6px 8px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-kstati-text {
+  margin: 0;
+  padding: 2px 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--js-text);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-rand-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--js-frame-border);
+  border-radius: 4px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  background: #111;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-rand-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-rand-card:hover .jutsu-rand-img {
+  transform: scale(1.05);
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-rand-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 5px 8px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #e9ece9;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── 5. Section Titles, Row Arrows & Jut.su Circular-Overlap Cards ─── */
+
+:root[data-vdp-theme='jutsu'] .vdp-row-header,
+:root[data-vdp-theme='jutsu'] .vdp-continue-header {
+  border-bottom: 1px solid var(--js-rule);
+  padding-bottom: 6px;
+  margin-bottom: 14px !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-row-header .vdp-continue-header {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0 !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-continue-title {
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  color: var(--js-heading) !important;
+  letter-spacing: 0 !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-row-arrow-btn {
+  background: var(--js-widget-bg) !important;
+  border: 1px solid var(--js-frame-border) !important;
+  color: var(--js-accent) !important;
+  border-radius: 5px !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-row-arrow-btn:hover {
+  background: var(--js-nav-pill-bg) !important;
+  color: var(--js-nav-pill-text) !important;
+}
+
+/* Iconic Jut.su Circular-Overlap Catalog Cards (.rec_all_anime / .all_anime) */
+:root[data-vdp-theme='jutsu'] .vdp-category-row {
+  gap: 16px !important;
+  padding: 12px 4px 16px !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-grid {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)) !important;
+  gap: 20px 16px !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card {
+  position: relative;
+  width: 168px;
+  min-width: 168px;
+  background: var(--js-card-bg) !important;
+  border: none !important;
+  border-radius: 84px 84px 84px 84px / 84px 84px 16px 16px !important;
+  padding: 0 0 12px !important;
+  overflow: visible !important;
+  contain: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-grid .vdp-card {
+  width: 100%;
+  min-width: 0;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card:hover {
+  transform: translateY(-3px);
+  background: var(--js-card-alt-bg) !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.34);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card-poster-wrap,
+:root[data-vdp-theme='jutsu'] .vdp-detail-similar-row .vdp-card-poster-wrap {
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  width: 100% !important;
+  border-radius: 50% !important;
+  overflow: visible !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card-poster,
+:root[data-vdp-theme='jutsu'] .vdp-card-no-poster,
+:root[data-vdp-theme='jutsu'] .vdp-detail-similar-row .vdp-card-poster {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+  border: 3px solid var(--js-main-bg);
+  box-shadow: 0 0 0 2px var(--js-poster-ring);
+  background: #171a18;
+  box-sizing: border-box;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card-badges {
+  top: 4px !important;
+  left: 4px !important;
+  z-index: 4;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card-fav-btn {
+  top: 4px !important;
+  right: 4px !important;
+  z-index: 4;
+  border-radius: 50%;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card-info {
+  padding: 10px 12px 2px !important;
+  text-align: center;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card-title {
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--js-card-title) !important;
+  line-height: 1.3;
+  text-align: center;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-card-meta {
+  font-size: 11px !important;
+  color: var(--js-card-meta) !important;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Continue Watching Cards — Jut.su Episode Update Style (.media_b with 4px green left stripe) */
+:root[data-vdp-theme='jutsu'] .vdp-continue-card {
+  background: var(--js-widget-bg) !important;
+  border: 1px solid var(--js-media-line) !important;
+  border-left: 4px solid var(--js-media-stripe) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-continue-card:hover {
+  border-left-color: var(--js-accent) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-continue-card-title {
+  color: var(--js-heading) !important;
+  font-family: Tahoma, Verdana, sans-serif;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-continue-progress-fill,
+:root[data-vdp-theme='jutsu'] .vdp-card-progress-bar {
+  background: var(--js-nav-pill-bg) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-continue-progress-bar,
+:root[data-vdp-theme='jutsu'] .vdp-card-progress {
+  background: rgba(0, 0, 0, 0.55) !important;
+  height: 4px !important;
+}
+
+/* ─── 6. Detail Page in Jut.su Style (.header_video + .short-btn) ─── */
+
+:root[data-vdp-theme='jutsu'] .vdp-detail {
+  background: var(--js-page-bg) !important;
+  color: var(--js-text) !important;
+  min-height: 100vh;
+  padding-bottom: 32px;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-header {
+  max-width: 1010px;
+  width: min(1010px, calc(100% - 16px));
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 12px 16px 0 !important;
+  background: var(--js-main-bg);
+  border-left: 3px solid var(--js-frame-border);
+  border-right: 3px solid var(--js-frame-border);
+  position: relative !important;
+  top: 0 !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-hero {
+  max-width: 1010px;
+  width: min(1010px, calc(100% - 16px));
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 18px 20px 24px !important;
+  background: var(--js-main-bg) !important;
+  border-left: 3px solid var(--js-frame-border);
+  border-right: 3px solid var(--js-frame-border);
+  min-height: 0 !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-backdrop-wrap {
+  opacity: 0.14;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-hero-content {
+  max-width: 100% !important;
+  background: var(--js-widget-bg);
+  border-bottom: 2px solid var(--js-rule);
+  border-radius: 10px;
+  padding: 18px 20px !important;
+  box-shadow: var(--js-widget-shadow);
+  align-items: flex-start !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-poster-wrap {
+  width: 120px !important;
+  height: 120px !important;
+  min-width: 120px !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  border: 3px solid var(--js-poster-ring) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-poster {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  border-radius: 50% !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-title {
+  color: var(--js-heading) !important;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-overview {
+  color: var(--js-text) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+
+/* Signature Jut.su .short-btn.green & .short-btn.black buttons */
+:root[data-vdp-theme='jutsu'] .vdp-btn-primary {
+  background: var(--js-btn-green-bg) !important;
+  color: var(--js-btn-green-text) !important;
+  border: none !important;
+  border-radius: 3px !important;
+  font: bold 14px/20px Helvetica, Arial, sans-serif !important;
+  padding: 10px 18px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-btn-primary:hover {
+  background: var(--js-btn-green-hover) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-btn-secondary,
+:root[data-vdp-theme='jutsu'] .vdp-detail-back-btn {
+  background: var(--js-btn-black-bg) !important;
+  color: var(--js-btn-black-text) !important;
+  border: none !important;
+  border-radius: 3px !important;
+  font: bold 13px/18px Helvetica, Arial, sans-serif !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-btn-secondary:hover,
+:root[data-vdp-theme='jutsu'] .vdp-detail-back-btn:hover {
+  background: var(--js-btn-black-hover) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-episodes-section,
+:root[data-vdp-theme='jutsu'] .vdp-detail-similar-section {
+  max-width: 1010px !important;
+  width: min(1010px, calc(100% - 16px));
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  padding: 16px 20px 24px !important;
+  background: var(--js-main-bg);
+  border-left: 3px solid var(--js-frame-border);
+  border-right: 3px solid var(--js-frame-border);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-section-title,
+:root[data-vdp-theme='jutsu'] .vdp-episode-title {
+  color: var(--js-heading) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-episode-desc,
+:root[data-vdp-theme='jutsu'] .vdp-detail-orig-title {
+  color: var(--js-muted) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-user-star-empty {
+  color: rgba(205, 205, 211, 0.42) !important;
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-user-star-empty {
+  color: rgba(67, 67, 67, 0.38) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-user-star-fill {
+  color: #e5a00d !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-user-stars-value {
+  color: var(--js-heading) !important;
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-detail-meta-pill,
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-rating-badge {
+  background: #d9efc9 !important;
+  color: #2c2c2c !important;
+  border: 1px solid #96c461 !important;
+}
+
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-episode-badge,
+:root[data-vdp-theme='jutsu'][data-jutsu-color='light'] .vdp-episode-runtime {
+  background: rgba(238, 245, 205, 0.94) !important;
+  color: #2c3e14 !important;
+  border: 1px solid #8eb857 !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-detail-similar-section {
+  border-bottom: 3px solid var(--js-frame-border);
+  border-radius: 0 0 10px 10px;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-season-tab {
+  background: var(--js-widget-bg) !important;
+  color: var(--js-nav-text) !important;
+  border: 1px solid var(--js-frame-border) !important;
+  border-radius: 3px !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-season-tab.active {
+  background: var(--js-btn-green-bg) !important;
+  color: var(--js-btn-green-text) !important;
+  border-color: var(--js-btn-green-bg) !important;
+  font-weight: 700;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-episode-card {
+  background: var(--js-widget-bg) !important;
+  border: 1px solid var(--js-frame-border) !important;
+  border-left: 4px solid var(--js-media-stripe) !important;
+  border-radius: 4px !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-episode-card:hover {
+  border-left-color: var(--js-accent) !important;
+  background: var(--surface-hover) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-genre-tag {
+  background: var(--js-card-bg) !important;
+  color: var(--js-card-title) !important;
+  border: 1px solid var(--js-frame-border) !important;
+  border-radius: 3px !important;
+}
+
+/* ─── 7. Settings, Profile, Modals & Controls in Jut.su Palette ─── */
+
+:root[data-vdp-theme='jutsu'] .vdp-profile-card,
+:root[data-vdp-theme='jutsu'] .vdp-modal-card {
+  background: var(--js-widget-bg) !important;
+  border: 1px solid var(--js-frame-border) !important;
+  box-shadow: var(--js-widget-shadow) !important;
+  border-radius: 10px !important;
+  color: var(--js-text) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-settings-page-title,
+:root[data-vdp-theme='jutsu'] .vdp-profile-card-title,
+:root[data-vdp-theme='jutsu'] .vdp-settings-modal-label {
+  color: var(--js-heading) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-settings-page-subtitle,
+:root[data-vdp-theme='jutsu'] .vdp-settings-modal-hint {
+  color: var(--js-muted) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-profile-tabbar {
+  border-bottom: 1px solid var(--js-rule) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-profile-tabbar-item {
+  color: var(--js-nav-text) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-profile-tabbar-item.active {
+  background: var(--js-nav-pill-bg) !important;
+  color: var(--js-nav-pill-text) !important;
+  border-color: var(--js-nav-pill-bg) !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-td-segmented {
+  background: var(--js-main-bg) !important;
+  border: 1px solid var(--js-frame-border) !important;
+  border-radius: 8px !important;
+  padding: 3px !important;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-td-segmented-btn {
+  color: var(--js-nav-text) !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-td-segmented-btn.active {
+  background: var(--js-nav-pill-bg) !important;
+  color: var(--js-nav-pill-text) !important;
+  font-weight: 700 !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-profile-shell {
+  max-width: 1010px !important;
+  margin: 0 auto !important;
+  background: var(--js-main-bg);
+  border-left: 3px solid var(--js-frame-border);
+  border-right: 3px solid var(--js-frame-border);
+  border-bottom: 3px solid var(--js-frame-border);
+  border-radius: 0 0 10px 10px;
+  padding: 18px 20px 28px !important;
+}
+
+/* ─── 8. Jut.su Curved Footer (.footer.wrapper) ─── */
+
+:root[data-vdp-theme='jutsu'] .vdp-home-footer.jutsu-full-footer {
+  position: relative;
+  z-index: 10;
+  max-width: 1010px;
+  width: min(1010px, calc(100% - 16px));
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  padding: 26px 20px 20px !important;
+  background: var(--js-footer-grad) !important;
+  border-top: 2px solid var(--js-rule) !important;
+  border-left: 3px solid var(--js-frame-border);
+  border-right: 3px solid var(--js-frame-border);
+  border-bottom: 3px solid var(--js-frame-border);
+  border-radius: 0 0 10px 10px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-footer-nav button {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  font: 12px/1.2 Verdana, Tahoma, sans-serif;
+  text-transform: uppercase;
+  color: var(--js-footer-link);
+  cursor: pointer;
+  transition: text-shadow 0.15s ease, color 0.15s ease;
+}
+
+:root[data-vdp-theme='jutsu'] .jutsu-footer-nav button:hover {
+  text-shadow: var(--js-footer-glow);
+  color: var(--js-accent);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-footer-text,
+:root[data-vdp-theme='jutsu'] .vdp-footer-brand {
+  color: var(--js-footer-link) !important;
+  font-size: 11px !important;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-footer-link {
+  color: var(--js-link) !important;
+}
+
+/* ─── 9. Responsive Breakpoint (<= 990px, matching jut.su) ─── */
+
+@media (max-width: 990px) {
+  :root[data-vdp-theme='jutsu'] .vdp-home-layout {
+    flex-direction: column;
+    border-left: none;
+    border-right: none;
+  }
+
+  :root[data-vdp-theme='jutsu'] .vdp-home-main {
+    order: 1;
+    width: 100%;
+  }
+
+  :root[data-vdp-theme='jutsu'] .vdp-sidebar {
+    order: 2;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 8px 12px !important;
+  }
+
+  :root[data-vdp-theme='jutsu'] .jutsu-kstati-widget,
+  :root[data-vdp-theme='jutsu'] .jutsu-rand-widget,
+  :root[data-vdp-theme='jutsu'] .jutsu-notice-card {
+    display: none;
+  }
+
+  :root[data-vdp-theme='jutsu'] .jutsu-info-panel {
+    flex-wrap: wrap;
+    height: auto;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+
+  :root[data-vdp-theme='jutsu'] .jutsu-search-form {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  :root[data-vdp-theme='jutsu'] .jutsu-logo-letters {
+    font-size: 38px;
+  }
+
+  :root[data-vdp-theme='jutsu'] .vdp-detail-hero-content {
+    flex-direction: column;
+    align-items: center !important;
+    text-align: center;
+  }
+}
+
+/* Version Update Banner (Jut.su theme) */
+:root[data-vdp-theme='jutsu'] .vdp-version-banner {
+  background: var(--js-topbar-grad);
+  border-bottom: 1px solid var(--js-topbar-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-version-banner-pill {
+  background: var(--js-topbar-active-bg);
+  border-color: var(--js-topbar-active-border);
+  color: var(--js-text);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-version-banner-text,
+:root[data-vdp-theme='jutsu'] .vdp-version-banner-title {
+  color: var(--js-text);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-version-banner-cta {
+  background: var(--js-btn-green-bg);
+  border-color: var(--js-topbar-active-border);
+  color: var(--js-btn-green-text);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-version-banner-cta:hover {
+  background: var(--js-btn-green-hover);
+  color: var(--js-btn-green-text);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-version-banner-close {
+  background: var(--js-circle-bg);
+  border-color: var(--js-topbar-border);
+  color: var(--js-circle-text);
+}
+
+:root[data-vdp-theme='jutsu'] .vdp-version-banner-close:hover {
+  background: var(--js-circle-hover);
+  color: var(--js-text);
+}

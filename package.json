@@ -1,0 +1,35 @@
+{
+  "name": "vdp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3005 --host=0.0.0.0",
+    "dev:server": "node server/server.js",
+    "build": "vite build",
+    "build:hosting": "vite build --outDir dist --emptyOutDir",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:server": "node server/test-sync.mjs"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.31.0",
+    "firebase": "^13.3.0",
+    "hls.js": "^1.7.4",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
+  }
+}

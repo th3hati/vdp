@@ -1,0 +1,773 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures:
+    //
+    // Collection: users/{userId}/sync
+    // Allowed Document IDs: 'history', 'favorites', 'ratings'
+    //
+    // Document: users/{userId}/sync/history
+    // Fields:
+    //   - entries: list (required, max 100 items) - watch history entries
+    //   - updatedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Document: users/{userId}/sync/favorites
+    // Fields:
+    //   - categories: list (required, max 50 items) - favorite categories/items
+    //   - updatedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Document: users/{userId}/sync/ratings
+    // Fields:
+    //   - ratings: map (required, max 5000 entries) - media ID to rating map
+    //   - updatedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Collection: publicProfiles/{userId}
+    // Fields:
+    //   - uid: string (required, immutable, must equal userId)
+    //   - displayName: string (required, max 80 chars)
+    //   - updatedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //   - username: string | null (optional, max 32 chars)
+    //   - photoURL: string (optional, max 450000 chars)
+    //   - bannerURL: string (optional, max 450000 chars)
+    //   - bio: string (optional, max 600 chars)
+    //   - createdAt: number (optional, >= 0, <= now + 5m on create, immutable once > 0)
+    //   - stats: map (optional, max 40 keys)
+    //   - privacy: map (optional, keys in ['showHistory', 'showRatings', 'showFriends'], bool values)
+    //   - recentHistory: list (optional, max 50 items)
+    //   - recentRatings: list (optional, max 100 items)
+    //   - homeBlocks: list (optional, max 20 items)
+    //   - online: bool (optional) - user online presence status
+    //
+    // Collection: usernames/{usernameLower}
+    // Document ID: lowercase username matching ^[a-z0-9_-]{3,24}$
+    // Fields:
+    //   - uid: string (required, must equal request.auth.uid)
+    //   - username: string (required, must equal usernameLower, 3..24 chars)
+    //   - updatedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Collection: publicProfiles/{userId}/friends/{friendUid}
+    // Fields:
+    //   - uid: string (required, must equal friendUid)
+    //   - addedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Collection: publicProfiles/{userId}/mediaChunks/{chunkId}
+    // Document ID: '{slot}_{index}' where slot in ['avatar', 'banner'] and index in 0..39
+    // Fields:
+    //   - slot: string (required, 'avatar' | 'banner') - target media slot
+    //   - index: int (required, 0..39) - zero-based chunk index (supports >= 20 MB media)
+    //   - data: string (required, max 800000 chars) - chunked image/GIF payload
+    //   - updatedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Collection: friendRequests/{requestId}
+    // Document ID: '{fromUid}_{toUid}'
+    // Fields:
+    //   - fromUid: string (required, must equal request.auth.uid)
+    //   - toUid: string (required, != request.auth.uid, max 128 chars)
+    //   - createdAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Collection: appConfig/{docId}
+    // Allowed Document IDs: 'global'
+    // Fields:
+    //   - maintenanceMode: bool (optional)
+    //   - maintenanceBanner: string (optional, max 500 chars)
+    //   - disableIntroDb: bool (optional)
+    //   - disableAnimeSkip: bool (optional)
+    //   - blockedInfoHashes: list (optional, max 500 items)
+    //   - hiddenTmdbIds: list (optional, max 500 items)
+    //   - pinnedCatalogItems: list (optional, max 50 items)
+    //   - updatedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //   - updatedBy: string (optional, max 128 chars)
+    //
+    // Collection: bannedUsers/{userId}
+    // Fields:
+    //   - uid: string (required, must equal userId)
+    //   - reason: string (required, max 500 chars)
+    //   - bannedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //   - bannedBy: string (required, max 128 chars)
+    //
+    // Collection: adminAuditLogs/{logId}
+    // Fields:
+    //   - actorUid: string (required, must equal request.auth.uid)
+    //   - actorEmail: string (optional, max 120 chars)
+    //   - action: string (required, max 80 chars)
+    //   - target: string (required, max 200 chars)
+    //   - details: string (optional, max 1000 chars)
+    //   - createdAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Collection: togetherRooms/{roomCode}
+    // Document ID: uppercase room code matching ^[A-Z0-9_-]{4,24}$
+    // Fields:
+    //   - id: string (required, immutable, must equal roomCode)
+    //   - name: string (required, 1..80 chars)
+    //   - hostId: string (required, 1..128 chars, equals creator uid on create)
+    //   - controlMode: string (required, 'everyone' | 'host_only')
+    //   - currentMedia: map | null (required, max 25 keys)
+    //   - playback: map (required, exact keys: isPlaying, currentTime, playbackRate, updatedAt, updatedBy, revision)
+    //   - playlist: list (required, max 50 items)
+    //   - history: list (required, max 50 items)
+    //   - createdAt: number (required, immutable, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //   - updatedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Collection: togetherRooms/{roomCode}/members/{memberUid}
+    // Fields:
+    //   - uid: string (required, must equal memberUid)
+    //   - displayName: string (required, 1..80 chars)
+    //   - photoURL: string | null (optional, max 450000 chars)
+    //   - joinedAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //   - lastActive: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //   - currentTime: number (optional, >= 0)
+    //   - isPlaying: bool (optional)
+    //   - isDesynced: bool (optional)
+    //
+    // Collection: togetherRooms/{roomCode}/chat/{messageId}
+    // Fields (immutable):
+    //   - senderId: string (required, equals request.auth.uid or 'system' when isSystem == true)
+    //   - senderName: string (required, 1..80 chars)
+    //   - senderPhotoURL: string | null (optional, max 450000 chars)
+    //   - text: string (required, 1..1000 chars)
+    //   - timestamp: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //   - isSystem: bool (optional)
+    //   - replyTo: map | null (optional, exact keys: id, senderName, text)
+    //
+    // Collection: togetherRooms/{roomCode}/reactions/{reactionId}
+    // Fields (immutable):
+    //   - emoji: string (required, 1..16 chars)
+    //   - senderId: string (required, must equal request.auth.uid)
+    //   - senderName: string (required, 1..80 chars)
+    //   - x: number (required, 0..100)
+    //   - timestamp: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //
+    // Collection: togetherInvites/{inviteId}
+    // Fields (immutable):
+    //   - roomCode: string (required, matching ^[A-Z0-9_-]{4,24}$)
+    //   - roomName: string (required, 1..80 chars)
+    //   - mediaTitle: string | null (optional, max 160 chars)
+    //   - fromUid: string (required, must equal request.auth.uid)
+    //   - fromName: string (required, 1..80 chars)
+    //   - fromPhotoURL: string | null (optional, max 450000 chars)
+    //   - toUid: string (required, 1..128 chars, != request.auth.uid)
+    //   - createdAt: number (required, >= 0, <= now + 5m) - client epoch timestamp (ms)
+    //   - expiresAt: number (required, > createdAt) - client epoch timestamp (ms)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the user-scoped path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user has the admin custom claim
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    // Check that the authenticated user is not present in bannedUsers
+    function isNotBanned() {
+      return isAuthenticated() &&
+        !exists(/databases/$(database)/documents/bannedUsers/$(request.auth.uid));
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate exact schema keys (both required and no extraneous fields)
+    function hasExactFields(data, fields) {
+      return hasOnlyAllowedFields(data, fields) && hasRequiredFields(data, fields);
+    }
+
+    // Validate that a list is a list and enforces size limits
+    function isValidList(listData, maxSize) {
+      return listData is list && listData.size() <= maxSize;
+    }
+
+    // Validate that a numeric epoch timestamp (ms) is non-negative and within 5-minute clock skew
+    function isValidUpdatedAt(ts) {
+      return ts is number &&
+        ts >= 0 &&
+        ts <= request.time.toMillis() + 300000;
+    }
+
+    // Validate an optional string field (if present, must be string with size <= maxLen)
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validate an optional boolean field (if present, must be bool)
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    // Check if the sync document ID is one of the strictly allowed values
+    function isAllowedSyncDocId(docId) {
+      return docId in ['history', 'favorites', 'ratings'];
+    }
+
+    // Validate publicProfiles.privacy map schema and boolean value types
+    function isValidPrivacyMap(privacyData) {
+      return privacyData is map &&
+        privacyData.keys().hasOnly(['showHistory', 'showRatings', 'showFriends']) &&
+        isValidOptionalBool(privacyData, 'showHistory') &&
+        isValidOptionalBool(privacyData, 'showRatings') &&
+        isValidOptionalBool(privacyData, 'showFriends');
+    }
+
+    // Validate publicProfiles.createdAt on document creation
+    function isValidProfileCreatedAtOnCreate(data) {
+      return !('createdAt' in data) || isValidUpdatedAt(data.createdAt);
+    }
+
+    // Validate publicProfiles.createdAt on update (immutable once set > 0, non-future if newly initialized)
+    function isValidProfileCreatedAtOnUpdate(data, prevData) {
+      return !('createdAt' in data)
+        ? !('createdAt' in prevData)
+        : (('createdAt' in prevData && prevData.createdAt > 0)
+            ? data.createdAt == prevData.createdAt
+            : isValidUpdatedAt(data.createdAt));
+    }
+
+    // Verify that `toUid` (the authenticated recipient) is accepting an existing incoming
+    // friend request from `fromUid` and atomically deleting that request in the same batch.
+    function isAcceptedIncomingRequest(fromUid, toUid) {
+      let reqPath = /databases/$(database)/documents/friendRequests/$(fromUid + '_' + toUid);
+      return request.auth.uid == toUid &&
+        fromUid != toUid &&
+        exists(reqPath) &&
+        get(reqPath).data.fromUid == fromUid &&
+        get(reqPath).data.toUid == toUid &&
+        !existsAfter(reqPath);
+    }
+
+    // Validate an optional nullable string field (if present, must be null or string with size <= maxLen)
+    function isValidNullableOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validate TogetherPlaybackState nested map
+    function isValidTogetherPlayback(playback) {
+      return playback is map &&
+        hasExactFields(playback, [
+          'isPlaying', 'currentTime', 'playbackRate', 'updatedAt', 'updatedBy', 'revision'
+        ]) &&
+        playback.isPlaying is bool &&
+        playback.currentTime is number &&
+        playback.currentTime >= 0 &&
+        playback.playbackRate is number &&
+        playback.playbackRate >= 0.25 &&
+        playback.playbackRate <= 2.0 &&
+        playback.updatedAt is number &&
+        playback.updatedAt >= 0 &&
+        playback.updatedBy is string &&
+        playback.updatedBy.size() >= 1 &&
+        playback.updatedBy.size() <= 128 &&
+        playback.revision is number &&
+        playback.revision >= 1;
+    }
+
+    // Validate optional replyTo nested map in togetherRooms/{roomCode}/chat/{messageId}
+    function isValidTogetherChatReplyTo(replyTo) {
+      return replyTo == null || (
+        replyTo is map &&
+        hasExactFields(replyTo, ['id', 'senderName', 'text']) &&
+        replyTo.id is string &&
+        replyTo.id.size() >= 1 &&
+        replyTo.id.size() <= 128 &&
+        replyTo.senderName is string &&
+        replyTo.senderName.size() >= 1 &&
+        replyTo.senderName.size() <= 80 &&
+        replyTo.text is string &&
+        replyTo.text.size() >= 1 &&
+        replyTo.text.size() <= 1000
+      );
+    }
+
+    // Check if the current room host has no member doc or has a stale heartbeat (> 35s old).
+    // 35,000 ms is > 2x the 15s heartbeat interval while allowing 10s clock-skew tolerance
+    // below the client's 45s MEMBER_STALE_MS threshold.
+    function isTogetherRoomHostAbsentOrStale(roomCode) {
+      let hostMemberPath = /databases/$(database)/documents/togetherRooms/$(roomCode)/members/$(resource.data.hostId);
+      return !exists(hostMemberPath) ||
+        !('lastActive' in get(hostMemberPath).data) ||
+        !(get(hostMemberPath).data.lastActive is number) ||
+        get(hostMemberPath).data.lastActive < request.time.toMillis() - 35000;
+    }
+
+    // Verify Host Failover update: old host is absent or stale in members subcollection,
+    // caller is an existing room member claiming hostId, and only hostId + updatedAt are modified.
+    function isTogetherRoomHostFailover(roomCode) {
+      return isTogetherRoomHostAbsentOrStale(roomCode) &&
+        exists(/databases/$(database)/documents/togetherRooms/$(roomCode)/members/$(request.auth.uid)) &&
+        request.resource.data.hostId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hostId', 'updatedAt']);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in both create and update)
+    // ===============================================================
+
+    function isValidHistoryDoc(data) {
+      return hasExactFields(data, ['entries', 'updatedAt']) &&
+        isValidList(data.entries, 100) &&
+        isValidUpdatedAt(data.updatedAt);
+    }
+
+    function isValidFavoritesDoc(data) {
+      return hasExactFields(data, ['categories', 'updatedAt']) &&
+        isValidList(data.categories, 50) &&
+        isValidUpdatedAt(data.updatedAt);
+    }
+
+    function isValidRatingsDoc(data) {
+      return hasExactFields(data, ['ratings', 'updatedAt']) &&
+        data.ratings is map &&
+        data.ratings.size() <= 5000 &&
+        isValidUpdatedAt(data.updatedAt);
+    }
+
+    function isValidPublicProfile(data, userId) {
+      return hasOnlyAllowedFields(data, [
+          'uid', 'username', 'displayName', 'photoURL', 'bannerURL',
+          'bio', 'createdAt', 'updatedAt', 'stats', 'privacy', 'recentHistory', 'recentRatings',
+          'homeBlocks', 'online'
+        ]) &&
+        hasRequiredFields(data, ['uid', 'displayName', 'updatedAt']) &&
+        data.uid == userId &&
+        data.displayName is string &&
+        data.displayName.size() <= 80 &&
+        isValidUpdatedAt(data.updatedAt) &&
+        (!('username' in data) || data.username == null || (data.username is string && data.username.size() <= 32)) &&
+        isValidOptionalString(data, 'photoURL', 450000) &&
+        isValidOptionalString(data, 'bannerURL', 450000) &&
+        isValidOptionalString(data, 'bio', 600) &&
+        (!('createdAt' in data) || (data.createdAt is number && data.createdAt >= 0)) &&
+        (!('stats' in data) || (data.stats is map && data.stats.size() <= 40)) &&
+        (!('privacy' in data) || isValidPrivacyMap(data.privacy)) &&
+        (!('recentHistory' in data) || isValidList(data.recentHistory, 50)) &&
+        (!('recentRatings' in data) || isValidList(data.recentRatings, 100)) &&
+        (!('homeBlocks' in data) || isValidList(data.homeBlocks, 20)) &&
+        isValidOptionalBool(data, 'online');
+    }
+
+    function isValidUsernameDoc(data, usernameLower) {
+      return hasExactFields(data, ['uid', 'username', 'updatedAt']) &&
+        data.uid == request.auth.uid &&
+        data.username is string &&
+        data.username == usernameLower &&
+        usernameLower.matches('^[a-z0-9_-]{3,24}$') &&
+        isValidUpdatedAt(data.updatedAt);
+    }
+
+    function isValidFriendDoc(data, friendUid) {
+      return hasExactFields(data, ['uid', 'addedAt']) &&
+        data.uid == friendUid &&
+        isValidUpdatedAt(data.addedAt);
+    }
+
+    function isValidMediaChunkDoc(data, chunkId) {
+      return hasExactFields(data, ['slot', 'index', 'data', 'updatedAt']) &&
+        data.slot is string &&
+        data.slot in ['avatar', 'banner'] &&
+        data.index is int &&
+        data.index >= 0 &&
+        data.index < 40 &&
+        chunkId == data.slot + '_' + string(data.index) &&
+        data.data is string &&
+        data.data.size() <= 800000 &&
+        isValidUpdatedAt(data.updatedAt);
+    }
+
+    function isValidFriendRequestDoc(data, requestId) {
+      return hasExactFields(data, ['fromUid', 'toUid', 'createdAt']) &&
+        data.fromUid == request.auth.uid &&
+        data.toUid is string &&
+        data.toUid.size() > 0 &&
+        data.toUid.size() <= 128 &&
+        data.toUid != request.auth.uid &&
+        requestId == data.fromUid + '_' + data.toUid &&
+        isValidUpdatedAt(data.createdAt);
+    }
+
+    function isValidAppConfigDoc(data) {
+      return hasOnlyAllowedFields(data, [
+          'maintenanceMode', 'maintenanceBanner', 'disableIntroDb', 'disableAnimeSkip',
+          'blockedInfoHashes', 'hiddenTmdbIds', 'pinnedCatalogItems', 'updatedAt', 'updatedBy'
+        ]) &&
+        hasRequiredFields(data, ['updatedAt']) &&
+        isValidUpdatedAt(data.updatedAt) &&
+        isValidOptionalBool(data, 'maintenanceMode') &&
+        isValidOptionalBool(data, 'disableIntroDb') &&
+        isValidOptionalBool(data, 'disableAnimeSkip') &&
+        isValidOptionalString(data, 'maintenanceBanner', 500) &&
+        isValidOptionalString(data, 'updatedBy', 128) &&
+        (!('blockedInfoHashes' in data) || isValidList(data.blockedInfoHashes, 500)) &&
+        (!('hiddenTmdbIds' in data) || isValidList(data.hiddenTmdbIds, 500)) &&
+        (!('pinnedCatalogItems' in data) || isValidList(data.pinnedCatalogItems, 50));
+    }
+
+    function isValidBannedUserDoc(data, userId) {
+      return hasExactFields(data, ['uid', 'reason', 'bannedAt', 'bannedBy']) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.reason is string &&
+        data.reason.size() <= 500 &&
+        isValidUpdatedAt(data.bannedAt) &&
+        data.bannedBy is string &&
+        data.bannedBy.size() <= 128;
+    }
+
+    function isValidAdminAuditLogDoc(data) {
+      return hasOnlyAllowedFields(data, [
+          'actorUid', 'actorEmail', 'action', 'target', 'details', 'createdAt'
+        ]) &&
+        hasRequiredFields(data, ['actorUid', 'action', 'target', 'createdAt']) &&
+        data.actorUid is string &&
+        data.actorUid == request.auth.uid &&
+        data.action is string &&
+        data.action.size() <= 80 &&
+        data.target is string &&
+        data.target.size() <= 200 &&
+        isValidOptionalString(data, 'actorEmail', 120) &&
+        isValidOptionalString(data, 'details', 1000) &&
+        isValidUpdatedAt(data.createdAt);
+    }
+
+    function isValidTogetherRoomDoc(data, roomCode) {
+      return roomCode.matches('^[A-Z0-9_-]{4,24}$') &&
+        hasExactFields(data, [
+          'id', 'name', 'hostId', 'controlMode', 'currentMedia',
+          'playback', 'playlist', 'history', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string &&
+        data.id == roomCode &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 80 &&
+        data.hostId is string &&
+        data.hostId.size() >= 1 &&
+        data.hostId.size() <= 128 &&
+        data.controlMode in ['everyone', 'host_only'] &&
+        (data.currentMedia == null || (data.currentMedia is map && data.currentMedia.size() <= 25)) &&
+        isValidTogetherPlayback(data.playback) &&
+        isValidList(data.playlist, 50) &&
+        isValidList(data.history, 50) &&
+        isValidUpdatedAt(data.createdAt) &&
+        isValidUpdatedAt(data.updatedAt);
+    }
+
+    function isValidTogetherMemberDoc(data, memberUid) {
+      return hasOnlyAllowedFields(data, [
+          'uid', 'displayName', 'photoURL', 'joinedAt', 'lastActive',
+          'currentTime', 'isPlaying', 'isDesynced'
+        ]) &&
+        hasRequiredFields(data, ['uid', 'displayName', 'joinedAt', 'lastActive']) &&
+        data.uid is string &&
+        data.uid == memberUid &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 80 &&
+        isValidNullableOptionalString(data, 'photoURL', 450000) &&
+        isValidUpdatedAt(data.joinedAt) &&
+        isValidUpdatedAt(data.lastActive) &&
+        (!('currentTime' in data) || (data.currentTime is number && data.currentTime >= 0)) &&
+        isValidOptionalBool(data, 'isPlaying') &&
+        isValidOptionalBool(data, 'isDesynced');
+    }
+
+    function isValidTogetherChatDoc(data) {
+      return hasOnlyAllowedFields(data, [
+          'senderId', 'senderName', 'senderPhotoURL', 'text', 'timestamp', 'isSystem', 'replyTo'
+        ]) &&
+        hasRequiredFields(data, ['senderId', 'senderName', 'text', 'timestamp']) &&
+        data.senderId is string &&
+        (
+          data.senderId == request.auth.uid ||
+          ('isSystem' in data && data.isSystem == true && data.senderId == 'system')
+        ) &&
+        data.senderName is string &&
+        data.senderName.size() >= 1 &&
+        data.senderName.size() <= 80 &&
+        isValidNullableOptionalString(data, 'senderPhotoURL', 450000) &&
+        data.text is string &&
+        data.text.size() >= 1 &&
+        data.text.size() <= 1000 &&
+        isValidUpdatedAt(data.timestamp) &&
+        isValidOptionalBool(data, 'isSystem') &&
+        (!('replyTo' in data) || isValidTogetherChatReplyTo(data.replyTo));
+    }
+
+    function isValidTogetherReactionDoc(data) {
+      return hasExactFields(data, ['emoji', 'senderId', 'senderName', 'x', 'timestamp']) &&
+        data.emoji is string &&
+        data.emoji.size() >= 1 &&
+        data.emoji.size() <= 16 &&
+        data.senderId is string &&
+        data.senderId == request.auth.uid &&
+        data.senderName is string &&
+        data.senderName.size() >= 1 &&
+        data.senderName.size() <= 80 &&
+        data.x is number &&
+        data.x >= 0 &&
+        data.x <= 100 &&
+        isValidUpdatedAt(data.timestamp);
+    }
+
+    function isValidTogetherInviteDoc(data) {
+      return hasOnlyAllowedFields(data, [
+          'roomCode', 'roomName', 'mediaTitle', 'fromUid', 'fromName',
+          'fromPhotoURL', 'toUid', 'createdAt', 'expiresAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'roomCode', 'roomName', 'fromUid', 'fromName', 'toUid', 'createdAt', 'expiresAt'
+        ]) &&
+        data.roomCode is string &&
+        data.roomCode.matches('^[A-Z0-9_-]{4,24}$') &&
+        data.roomName is string &&
+        data.roomName.size() >= 1 &&
+        data.roomName.size() <= 80 &&
+        isValidNullableOptionalString(data, 'mediaTitle', 160) &&
+        data.fromUid is string &&
+        data.fromUid == request.auth.uid &&
+        data.fromName is string &&
+        data.fromName.size() >= 1 &&
+        data.fromName.size() <= 80 &&
+        isValidNullableOptionalString(data, 'fromPhotoURL', 450000) &&
+        data.toUid is string &&
+        data.toUid.size() > 0 &&
+        data.toUid.size() <= 128 &&
+        data.toUid != request.auth.uid &&
+        isValidUpdatedAt(data.createdAt) &&
+        data.expiresAt is number &&
+        data.expiresAt > data.createdAt;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId}/sync/{docId} {
+      allow read: if (isOwner(userId) || isAdmin()) && isAllowedSyncDocId(docId);
+      allow create, update: if isOwner(userId) && isNotBanned() && (
+        (docId == 'history' && isValidHistoryDoc(request.resource.data)) ||
+        (docId == 'favorites' && isValidFavoritesDoc(request.resource.data)) ||
+        (docId == 'ratings' && isValidRatingsDoc(request.resource.data))
+      );
+      allow delete: if isOwner(userId) && isAllowedSyncDocId(docId);
+    }
+
+    match /publicProfiles/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId) &&
+        isNotBanned() &&
+        isValidPublicProfile(request.resource.data, userId) &&
+        isValidProfileCreatedAtOnCreate(request.resource.data);
+      allow update: if ((isOwner(userId) && isNotBanned()) || isAdmin()) &&
+        isValidPublicProfile(request.resource.data, userId) &&
+        isValidProfileCreatedAtOnUpdate(request.resource.data, resource.data);
+      allow delete: if isOwner(userId) || isAdmin();
+
+      match /friends/{friendUid} {
+        allow read: if true;
+        allow create: if isAuthenticated() &&
+          isNotBanned() &&
+          isValidFriendDoc(request.resource.data, friendUid) &&
+          (
+            isAcceptedIncomingRequest(friendUid, userId) ||
+            isAcceptedIncomingRequest(userId, friendUid)
+          );
+        allow update: if isValidFriendDoc(request.resource.data, friendUid) && (
+          isAdmin() || (
+            isAuthenticated() &&
+            isNotBanned() &&
+            (
+              isAcceptedIncomingRequest(friendUid, userId) ||
+              isAcceptedIncomingRequest(userId, friendUid)
+            )
+          )
+        );
+        allow delete: if (isAuthenticated() &&
+          (request.auth.uid == userId || request.auth.uid == friendUid)) ||
+          isAdmin();
+      }
+
+      match /mediaChunks/{chunkId} {
+        allow read: if true;
+        allow create, update: if isOwner(userId) &&
+          isNotBanned() &&
+          isValidMediaChunkDoc(request.resource.data, chunkId);
+        allow delete: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    match /usernames/{usernameLower} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+        isNotBanned() &&
+        isValidUsernameDoc(request.resource.data, usernameLower) &&
+        !exists(/databases/$(database)/documents/usernames/$(usernameLower));
+      allow update: if false;
+      allow delete: if (isAuthenticated() && resource.data.uid == request.auth.uid) || isAdmin();
+    }
+
+    match /friendRequests/{requestId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+      allow create: if isAuthenticated() &&
+        isNotBanned() &&
+        isValidFriendRequestDoc(request.resource.data, requestId);
+      allow update: if false;
+      allow delete: if (isAuthenticated() &&
+        (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid)) ||
+        isAdmin();
+    }
+
+    match /appConfig/{docId} {
+      allow read: if docId == 'global';
+      allow create, update: if isAdmin() && docId == 'global' && isValidAppConfigDoc(request.resource.data);
+      allow delete: if isAdmin() && docId == 'global';
+    }
+
+    match /bannedUsers/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create, update: if isAdmin() && isValidBannedUserDoc(request.resource.data, userId);
+      allow delete: if isAdmin();
+    }
+
+    match /adminAuditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidAdminAuditLogDoc(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /togetherRooms/{roomCode} {
+      allow get: if isAuthenticated() && isNotBanned();
+      allow list: if false;
+      allow create: if isAuthenticated() &&
+        isNotBanned() &&
+        isValidTogetherRoomDoc(request.resource.data, roomCode) &&
+        request.resource.data.hostId == request.auth.uid;
+      allow update: if isAuthenticated() &&
+        isNotBanned() &&
+        isValidTogetherRoomDoc(request.resource.data, roomCode) &&
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          (
+            resource.data.controlMode == 'host_only' &&
+            (
+              resource.data.hostId == request.auth.uid ||
+              isTogetherRoomHostFailover(roomCode)
+            )
+          ) ||
+          (
+            resource.data.controlMode == 'everyone' &&
+            (
+              request.resource.data.controlMode == resource.data.controlMode ||
+              resource.data.hostId == request.auth.uid
+            ) &&
+            (
+              request.resource.data.hostId == resource.data.hostId ||
+              resource.data.hostId == request.auth.uid ||
+              (
+                isTogetherRoomHostAbsentOrStale(roomCode) &&
+                exists(/databases/$(database)/documents/togetherRooms/$(roomCode)/members/$(request.auth.uid)) &&
+                request.resource.data.hostId == request.auth.uid
+              )
+            )
+          )
+        );
+      allow delete: if isAuthenticated() &&
+        isNotBanned() &&
+        (
+          resource.data.hostId == request.auth.uid ||
+          isTogetherRoomHostAbsentOrStale(roomCode)
+        );
+
+      match /members/{memberUid} {
+        allow read: if isAuthenticated() && isNotBanned();
+        allow create, update: if isOwner(memberUid) &&
+          isNotBanned() &&
+          existsAfter(/databases/$(database)/documents/togetherRooms/$(roomCode)) &&
+          isValidTogetherMemberDoc(request.resource.data, memberUid);
+        allow delete: if isNotBanned() &&
+          (
+            isOwner(memberUid) ||
+            (
+              exists(/databases/$(database)/documents/togetherRooms/$(roomCode)) &&
+              get(/databases/$(database)/documents/togetherRooms/$(roomCode)).data.hostId == request.auth.uid
+            )
+          );
+      }
+
+      match /chat/{messageId} {
+        allow read: if isAuthenticated() && isNotBanned();
+        allow create: if isAuthenticated() &&
+          isNotBanned() &&
+          existsAfter(/databases/$(database)/documents/togetherRooms/$(roomCode)) &&
+          isValidTogetherChatDoc(request.resource.data);
+        allow update: if false;
+        allow delete: if isAuthenticated() &&
+          isNotBanned() &&
+          exists(/databases/$(database)/documents/togetherRooms/$(roomCode)) &&
+          get(/databases/$(database)/documents/togetherRooms/$(roomCode)).data.hostId == request.auth.uid;
+      }
+
+      match /reactions/{reactionId} {
+        allow read: if isAuthenticated() && isNotBanned();
+        allow create: if isAuthenticated() &&
+          isNotBanned() &&
+          existsAfter(/databases/$(database)/documents/togetherRooms/$(roomCode)) &&
+          isValidTogetherReactionDoc(request.resource.data);
+        allow update: if false;
+        allow delete: if isAuthenticated() &&
+          isNotBanned() &&
+          (
+            resource.data.senderId == request.auth.uid ||
+            (
+              exists(/databases/$(database)/documents/togetherRooms/$(roomCode)) &&
+              get(/databases/$(database)/documents/togetherRooms/$(roomCode)).data.hostId == request.auth.uid
+            )
+          );
+      }
+    }
+
+    match /togetherInvites/{inviteId} {
+      allow read: if isAuthenticated() &&
+        isNotBanned() &&
+        (resource.data.toUid == request.auth.uid || resource.data.fromUid == request.auth.uid);
+      allow create: if isAuthenticated() &&
+        isNotBanned() &&
+        isValidTogetherInviteDoc(request.resource.data);
+      allow update: if false;
+      allow delete: if isAuthenticated() &&
+        isNotBanned() &&
+        (resource.data.toUid == request.auth.uid || resource.data.fromUid == request.auth.uid);
+    }
+
+    // Explicitly deny all other paths and operations by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

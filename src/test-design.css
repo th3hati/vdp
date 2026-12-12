@@ -1,0 +1,2796 @@
+/* ==========================================================================
+   VDP Test Design (?=test_design)
+   Cinematic Minimalism (Apple TV+ / Letterboxd / MUBI) + Apple Liquid Glass
+   All rules are strictly scoped to :root[data-vdp-theme='test-design'].
+   ========================================================================== */
+
+:root[data-vdp-theme='test-design'] {
+  --bg: #0b0b0e;
+  --surface: #141418;
+  --surface-elevated: #1c1c22;
+  --surface-hover: #24242c;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --white: #f5f5f7;
+  --muted: #8e8e98;
+  --track-bg: rgba(255, 255, 255, 0.14);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Onest', sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Onest', sans-serif;
+  --td-accent-bg: #ffffff;
+  --td-accent-fg: #0b0b0e;
+  --td-accent-hover: #e6e6eb;
+  --td-glass-bg: rgba(28, 28, 36, 0.28);
+  --td-glass-droplet-bg: rgba(255, 255, 255, 0.085);
+  --td-glass-droplet-hover: rgba(255, 255, 255, 0.16);
+  --td-glass-border: rgba(255, 255, 255, 0.16);
+  --td-glass-specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset -1px 0 0 rgba(255, 255, 255, 0.05);
+  --td-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-vdp-theme='test-design'] body,
+:root[data-vdp-theme='test-design'] #root {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* Native thin dark scrollbar across all containers */
+:root[data-vdp-theme='test-design'] * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Unified container alignment across Header, Detail, and Profile */
+:root[data-vdp-theme='test-design'] .vdp-home-header-inner,
+:root[data-vdp-theme='test-design'] .vdp-profile-shell,
+:root[data-vdp-theme='test-design'] .vdp-detail-hero-content,
+:root[data-vdp-theme='test-design'] .vdp-detail-episodes-section,
+:root[data-vdp-theme='test-design'] .vdp-detail-similar-section {
+  max-width: 1180px;
+}
+
+/* Tabular numerals instead of JetBrains Mono */
+:root[data-vdp-theme='test-design'] .vdp-continue-ep-badge,
+:root[data-vdp-theme='test-design'] .vdp-continue-meta,
+:root[data-vdp-theme='test-design'] .vdp-card-rating,
+:root[data-vdp-theme='test-design'] .vdp-card-year,
+:root[data-vdp-theme='test-design'] .vdp-detail-meta-pill,
+:root[data-vdp-theme='test-design'] .vdp-rating-badge,
+:root[data-vdp-theme='test-design'] .vdp-episode-badge,
+:root[data-vdp-theme='test-design'] .vdp-episode-runtime,
+:root[data-vdp-theme='test-design'] .vdp-profile-strip-value,
+:root[data-vdp-theme='test-design'] .vdp-profile-friends-tab-count {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── 1. Authentic Apple Liquid Glass Chrome (Header, Sidebar, Modals) ─── */
+
+/* Ambient color reflection from active Hero slide */
+:root[data-vdp-theme='test-design'] .vdp-td-ambient-glow {
+  position: fixed;
+  top: -60px;
+  left: -60px;
+  right: -60px;
+  height: 620px;
+  background-size: cover;
+  background-position: center 22%;
+  filter: blur(58px) saturate(2.1);
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 0;
+  transition: background-image 0.9s ease, opacity 0.6s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-home-layout {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pointer-tracking convex specular sheen on all GlassSurface chrome */
+:root[data-vdp-theme='test-design'] .vdp-glass-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-glass-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--lg-sheen, 0);
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    260px circle at var(--lg-x, 50%) var(--lg-y, 0%),
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.06) 38%,
+    transparent 70%
+  );
+  z-index: 2;
+}
+
+/* For <aside>, move cursor glow BEHIND the glass panel AND project into ::before (z-index: 0)
+   so child .vdp-sidebar-item buttons (which are isolated by parent's backdrop-filter Backdrop Root)
+   can directly sample, blur, and saturate the light behind them */
+:root[data-vdp-theme='test-design'] .vdp-sidebar-glass::after {
+  display: none;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 140px;
+  right: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--aside-glow-active, 0);
+  transition: opacity 0.28s ease;
+  background:
+    radial-gradient(
+      64px circle at var(--aside-glow-x, 50%) var(--aside-glow-y, 50%),
+      rgba(225, 240, 255, 0.22) 0%,
+      rgba(155, 200, 255, 0.08) 48%,
+      transparent 100%
+    ),
+    radial-gradient(
+      125px circle at var(--aside-glow-x, 50%) var(--aside-glow-y, 50%),
+      rgba(145, 190, 255, 0.06) 0%,
+      transparent 75%
+    );
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-menu-layout='floating'] .vdp-sidebar-glass::before {
+  left: 0;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-aside-cursor-glow {
+  position: absolute;
+  inset: -16px -12px;
+  border-radius: 36px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--aside-glow-active, 0);
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    130px circle at var(--aside-glow-x, 50%) var(--aside-glow-y, 50%),
+    rgba(210, 234, 255, 0.2) 0%,
+    rgba(150, 195, 255, 0.07) 45%,
+    transparent 74%
+  );
+  filter: blur(22px);
+}
+
+/* Remove header::before dark box so there is ZERO vertical seam between <aside> and main content */
+:root[data-vdp-theme='test-design'] .vdp-home-header::before {
+  display: none;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-glass-bar,
+:root[data-vdp-theme='test-design'] .vdp-glass-bar-surface {
+  border: 1px solid var(--td-glass-border) !important;
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.48),
+    var(--td-glass-specular) !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-glass,
+:root[data-vdp-theme='test-design'] .vdp-sidebar-glass-surface {
+  border: 1px solid var(--td-glass-border) !important;
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.52),
+    var(--td-glass-specular) !important;
+}
+
+/* Remove AI neon glow from VDP logo mark */
+:root[data-vdp-theme='test-design'] .vdp-sidebar-logo-mark {
+  box-shadow: none !important;
+  background: var(--td-accent-bg);
+  color: var(--td-accent-fg);
+  border-radius: 7px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-logo-text {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Readable, high-contrast frosted search pill inside Liquid Glass header & search stage */
+:root[data-vdp-theme='test-design'] .vdp-search-box {
+  background: rgba(12, 12, 16, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-search-box:hover {
+  background: rgba(14, 14, 19, 0.82);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-search-box:focus-within {
+  background: rgba(14, 14, 19, 0.9);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 6px 20px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-search-input {
+  color: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-search-input::placeholder {
+  color: rgba(245, 245, 247, 0.62);
+}
+
+/* All buttons in <aside> styled as Liquid Glass capsules */
+:root[data-vdp-theme='test-design'] .vdp-sidebar-nav,
+:root[data-vdp-theme='test-design'] .vdp-sidebar-footer {
+  gap: 6px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(2.1) brightness(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(2.1) brightness(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+  color: rgba(245, 245, 247, 0.84);
+  white-space: nowrap;
+  isolation: isolate;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.22s var(--td-spring),
+    box-shadow 0.18s ease;
+}
+
+/* Keep icon and label crisp above internal caustic layer */
+:root[data-vdp-theme='test-design'] .vdp-sidebar-item > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Layer B: Directional Refracted Specular Rim (crisp chromatic split along light-catching bevel + opposite internal bounce) */
+:root[data-vdp-theme='test-design'] .vdp-sidebar-item::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--btn-rim, 0);
+  transition: opacity 0.2s ease;
+  background:
+    radial-gradient(
+      92px circle at var(--btn-x, 50%) var(--btn-y, 50%),
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(220, 240, 255, 0.65) 30%,
+      transparent 74%
+    ),
+    radial-gradient(
+      84px circle at calc(var(--btn-x, 50%) + 12px) calc(var(--btn-y, 50%) - 3px),
+      rgba(110, 228, 255, 0.72) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      84px circle at calc(var(--btn-x, 50%) - 12px) calc(var(--btn-y, 50%) + 3px),
+      rgba(224, 168, 255, 0.54) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      88px circle at var(--btn-cx, 50%) var(--btn-cy, 50%),
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(160, 218, 255, 0.16) 44%,
+      transparent 74%
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Layer C: Focused Internal Convex Caustic + Perceptible Chromatic Dispersion */
+:root[data-vdp-theme='test-design'] .vdp-sidebar-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(var(--btn-fill, 0) * 0.92);
+  transition: opacity 0.2s ease;
+  background:
+    radial-gradient(
+      72px 24px at var(--btn-rx, 50%) var(--btn-ry, 50%),
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(205, 232, 255, 0.12) 45%,
+      transparent 80%
+    ),
+    radial-gradient(
+      64px 22px at calc(var(--btn-rx, 50%) + 18px) calc(var(--btn-ry, 50%) - 4px),
+      rgba(95, 220, 255, 0.22) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      64px 22px at calc(var(--btn-rx, 50%) - 18px) calc(var(--btn-ry, 50%) + 4px),
+      rgba(222, 155, 255, 0.18) 0%,
+      transparent 72%
+    );
+  mix-blend-mode: screen;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 18px rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-item:active {
+  transform: scale(0.97);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.32);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-collapse-tab,
+:root[data-vdp-theme='test-design'] .vdp-sidebar-toggle-btn {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 999px !important;
+  background: var(--td-glass-droplet-bg) !important;
+  backdrop-filter: blur(18px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.8) !important;
+  border: 1px solid var(--td-glass-border) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36), var(--td-glass-specular) !important;
+  color: rgba(245, 245, 247, 0.85) !important;
+  opacity: 0.92 !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-sidebar-collapse-tab:hover,
+:root[data-vdp-theme='test-design'] .vdp-sidebar-toggle-btn:hover {
+  background: var(--td-glass-droplet-hover) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Account & Dropdown Popovers: refined Liquid Glass */
+:root[data-vdp-theme='test-design'] .vdp-account-popover,
+:root[data-vdp-theme='test-design'] .vdp-watch-status-menu {
+  background: rgba(22, 22, 27, 0.84);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--td-glass-border);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.62),
+    var(--td-glass-specular);
+  border-radius: 16px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-account-btn {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── 2. Home Screen: Cinematic Hero Banner & Borderless Shelves ─── */
+
+:root[data-vdp-theme='test-design'] .vdp-home-container {
+  gap: 40px;
+  padding-top: 16px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero {
+  position: relative;
+  width: 100%;
+  min-height: 430px;
+  height: clamp(380px, 50vh, 520px);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  z-index: -2;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero:hover .vdp-td-hero-img {
+  transform: scale(1.02);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 11, 14, 0.92) 0%,
+      rgba(11, 11, 14, 0.62) 44%,
+      rgba(11, 11, 14, 0.14) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(11, 11, 14, 0.96) 0%,
+      rgba(11, 11, 14, 0.42) 38%,
+      rgba(11, 11, 14, 0.06) 100%
+    );
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-content {
+  position: relative;
+  max-width: 560px;
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(245, 245, 247, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-meta > span:not(:first-child)::before {
+  content: '·';
+  margin-right: 10px;
+  color: rgba(245, 245, 247, 0.4);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f5f5f7;
+  font-weight: 600;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-title {
+  font-size: clamp(28px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-overview {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(245, 245, 247, 0.76);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: none;
+  background: var(--td-accent-bg);
+  color: var(--td-accent-fg);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s var(--td-spring), background 0.15s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-btn-primary:hover {
+  background: var(--td-accent-hover);
+  transform: translateY(-1px);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-btn-primary:active {
+  transform: scale(0.96);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 22px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--td-glass-border);
+  background: var(--td-glass-droplet-bg);
+  backdrop-filter: blur(22px) saturate(1.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.9);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), var(--td-glass-specular);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.22s var(--td-spring), background 0.16s ease, border-color 0.16s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-btn-secondary:hover {
+  background: var(--td-glass-droplet-hover);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-btn-secondary:active {
+  transform: scale(0.96);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-dots {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--td-glass-droplet-bg);
+  border: 1px solid var(--td-glass-border);
+  backdrop-filter: blur(22px) saturate(1.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.9);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), var(--td-glass-specular);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-dot {
+  position: relative;
+  min-width: 24px;
+  min-height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-dot::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 0.25s ease, background 0.2s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-dot.active {
+  min-width: 34px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-hero-dot.active::after {
+  width: 22px;
+  background: #ffffff;
+}
+
+/* Section titles & arrows */
+:root[data-vdp-theme='test-design'] .vdp-row-title,
+:root[data-vdp-theme='test-design'] .vdp-continue-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-row-arrow-btn,
+:root[data-vdp-theme='test-design'] .vdp-detail-back-btn {
+  background: var(--td-glass-droplet-bg) !important;
+  border: 1px solid var(--td-glass-border) !important;
+  backdrop-filter: blur(22px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.9) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), var(--td-glass-specular) !important;
+  color: rgba(255, 255, 255, 0.88);
+  transition: transform 0.22s var(--td-spring), background 0.16s ease, border-color 0.16s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-row-arrow-btn:hover,
+:root[data-vdp-theme='test-design'] .vdp-detail-back-btn:hover {
+  background: var(--td-glass-droplet-hover) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-row-arrow-btn:active,
+:root[data-vdp-theme='test-design'] .vdp-detail-back-btn:active {
+  transform: scale(0.94);
+}
+
+/* Give horizontal shelves generous breathing room so card color halos fade naturally with zero clip line */
+:root[data-vdp-theme='test-design'] .vdp-row-header {
+  position: relative;
+  z-index: 2;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-category-row,
+:root[data-vdp-theme='test-design'] .vdp-continue-row {
+  padding: 44px 44px 20px 0;
+  margin: -36px 0 -12px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+:root[data-vdp-theme='test-design'] .vdp-category-row.fade-left,
+:root[data-vdp-theme='test-design'] .vdp-continue-row.fade-left {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 40px,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 40px,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+/* Borderless Posters & Clean Cards + Per-Card Ambient Color Casting */
+/* No isolation on .vdp-card/.vdp-continue-card so every .vdp-td-card-glow (z-index: -1) paints strictly BEHIND all sibling cards */
+:root[data-vdp-theme='test-design'] .vdp-card,
+:root[data-vdp-theme='test-design'] .vdp-continue-card {
+  position: relative;
+  overflow: visible !important;
+  contain: style !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-card-poster-wrap,
+:root[data-vdp-theme='test-design'] .vdp-card-info,
+:root[data-vdp-theme='test-design'] .vdp-continue-poster-wrap,
+:root[data-vdp-theme='test-design'] .vdp-continue-info {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-card-glow {
+  position: absolute;
+  top: 2px;
+  left: -2px;
+  right: -2px;
+  aspect-ratio: 2 / 3;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) saturate(2.1);
+  opacity: 0.42;
+  transform: scale(0.98);
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-card:hover .vdp-td-card-glow,
+:root[data-vdp-theme='test-design'] .vdp-continue-card:hover .vdp-td-card-glow {
+  opacity: 0.78;
+  transform: scale(1.04);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-continue-play-overlay {
+  display: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-continue-card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-continue-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-potato='true'] .vdp-td-card-glow {
+  display: none;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-card-poster-wrap,
+:root[data-vdp-theme='test-design'] .vdp-continue-poster-wrap,
+:root[data-vdp-theme='test-design'] .vdp-continue-card-poster {
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-card:hover .vdp-card-poster-wrap,
+:root[data-vdp-theme='test-design'] .vdp-continue-card:hover .vdp-continue-poster-wrap {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-card-rating {
+  background: rgba(11, 11, 14, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 3px 6px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-continue-ep-badge {
+  background: rgba(11, 11, 14, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-continue-progress-fill,
+:root[data-vdp-theme='test-design'] .vdp-card-progress-bar {
+  background: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-continue-card-sub {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft right-edge fade mask on horizontal shelves */
+:root[data-vdp-theme='test-design'] .vdp-row-track,
+:root[data-vdp-theme='test-design'] .vdp-continue-row {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+  padding-right: 36px;
+}
+
+/* Prevent footer DMCA button from colliding with floating Back-to-Top pill */
+:root[data-vdp-theme='test-design'] .vdp-home-footer {
+  padding-right: 112px;
+}
+
+/* Liquid Glass floating "Наверх" button */
+:root[data-vdp-theme='test-design'] .vdp-scroll-top-btn.is-liquid-glass {
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-scroll-top-glass {
+  border: 1px solid var(--td-glass-border) !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    var(--td-glass-specular) !important;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-scroll-top-btn.is-liquid-glass:hover .vdp-scroll-top-glass {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-scroll-top-glass-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f5f5f7;
+  white-space: nowrap;
+}
+
+/* ─── 3. Detail Screen: Editorial Metadata, Single-Line Season Tabs & Back-Button Fix ─── */
+
+:root[data-vdp-theme='test-design'] .vdp-detail-backdrop-wrap {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 72%, transparent 100%);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-detail-backdrop-gradient {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 11, 14, 0.88) 0%,
+      rgba(11, 11, 14, 0.52) 48%,
+      rgba(11, 11, 14, 0.22) 100%
+    ),
+    linear-gradient(
+      to top,
+      var(--bg) 0%,
+      rgba(11, 11, 14, 0.55) 35%,
+      rgba(11, 11, 14, 0.18) 100%
+    );
+}
+
+:root[data-vdp-theme='test-design'] .vdp-detail-poster-wrap,
+:root[data-vdp-theme='test-design'] .vdp-detail-poster {
+  border: none !important;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-detail-title {
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+/* De-badge metadata pills into clean typographic line */
+:root[data-vdp-theme='test-design'] .vdp-detail-meta-row {
+  gap: 0;
+  row-gap: 4px;
+  color: rgba(245, 245, 247, 0.72);
+  font-size: 14px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-detail-orig-title {
+  color: rgba(245, 245, 247, 0.55);
+  margin-right: 12px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-detail-meta-pill,
+:root[data-vdp-theme='test-design'] .vdp-detail-meta-pill-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: rgba(245, 245, 247, 0.8);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-detail-meta-pill:not(:first-child)::before,
+:root[data-vdp-theme='test-design'] .vdp-detail-meta-pill-btn:not(:first-child)::before {
+  content: '·';
+  margin: 0 8px;
+  color: rgba(245, 245, 247, 0.35);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-detail-meta-pill-btn:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* De-badge ratings & stars */
+:root[data-vdp-theme='test-design'] .vdp-detail-ratings {
+  gap: 14px;
+  align-items: center;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-rating-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 3px 9px !important;
+  border-radius: 8px !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-user-stars {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* De-badge genres into understated inline links with clean spacing */
+:root[data-vdp-theme='test-design'] .vdp-detail-genres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-genre-tag,
+:root[data-vdp-theme='test-design'] .vdp-genre-tag-btn,
+:root[data-vdp-theme='test-design'] .vdp-detail-genre-tag {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 13.5px;
+  color: rgba(245, 245, 247, 0.68);
+  text-transform: capitalize;
+  display: inline-flex;
+  align-items: center;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-genre-tag:not(:last-child)::after,
+:root[data-vdp-theme='test-design'] .vdp-detail-genre-tag:not(:last-child)::after {
+  content: '·';
+  margin: 0 9px;
+  color: rgba(245, 245, 247, 0.34);
+  pointer-events: none;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-genre-tag:hover,
+:root[data-vdp-theme='test-design'] .vdp-detail-genre-tag:hover {
+  color: #ffffff;
+}
+
+/* Unified Apple TV+ monochrome CTA buttons */
+:root[data-vdp-theme='test-design'] .vdp-btn-primary,
+:root[data-vdp-theme='test-design'] .vdp-auth-submit-btn {
+  background: var(--td-accent-bg) !important;
+  color: var(--td-accent-fg) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  transition: transform 0.22s var(--td-spring), background 0.15s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-btn-primary:hover:not(:disabled),
+:root[data-vdp-theme='test-design'] .vdp-auth-submit-btn:hover:not(:disabled) {
+  background: var(--td-accent-hover) !important;
+  transform: translateY(-1px);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-btn-primary:active:not(:disabled),
+:root[data-vdp-theme='test-design'] .vdp-auth-submit-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-btn-secondary {
+  background: var(--td-glass-droplet-bg) !important;
+  border: 1px solid var(--td-glass-border) !important;
+  border-radius: 999px !important;
+  color: #f5f5f7;
+  backdrop-filter: blur(22px) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.9) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), var(--td-glass-specular) !important;
+  transition: transform 0.22s var(--td-spring), background 0.16s ease, border-color 0.16s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-btn-secondary:hover,
+:root[data-vdp-theme='test-design'] .vdp-btn-secondary.active {
+  background: var(--td-glass-droplet-hover) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  transform: translateY(-1px);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-btn-secondary:active {
+  transform: scale(0.96);
+}
+
+/* Fix single-line Season Tabs (no broken 2-line wrap, no bright native scrollbar, with arrows + fade) */
+:root[data-vdp-theme='test-design'] .vdp-season-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-season-tabs {
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+  padding-right: 28px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-season-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-season-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-season-tab {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none !important;
+  background: transparent;
+  color: rgba(245, 245, 247, 0.62);
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-season-tab:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-season-tab.active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-season-count {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-left: 0;
+}
+
+/* Episode cards: borderless thumbs */
+:root[data-vdp-theme='test-design'] .vdp-episode-card {
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  padding: 6px;
+  transition: background 0.18s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-episode-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-episode-still-wrap {
+  border-radius: 8px;
+  border: none;
+}
+
+/* Fix Detail back button overlapping header logo on medium viewports */
+@media (max-width: 1260px) {
+  :root[data-vdp-theme='test-design'] .vdp-detail-header {
+    top: 84px !important;
+    left: 20px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-hero {
+    padding-top: 136px;
+  }
+}
+
+/* ─── 4. Filters, Settings & Modals (Monochrome + Liquid Glass) ─── */
+
+:root[data-vdp-theme='test-design'] .vdp-modal-card,
+:root[data-vdp-theme='test-design'] .vdp-preplay-modal,
+:root[data-vdp-theme='test-design'] .vdp-fav-modal,
+:root[data-vdp-theme='test-design'] .vdp-random-modal,
+:root[data-vdp-theme='test-design'] .vdp-profile-modal {
+  background: rgba(20, 20, 25, 0.84) !important;
+  backdrop-filter: blur(28px) saturate(1.45) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.45) !important;
+  border: 1px solid var(--td-glass-border) !important;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.68),
+    var(--td-glass-specular) !important;
+  border-radius: 20px !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-filter-chip,
+:root[data-vdp-theme='test-design'] .vdp-filter-btn {
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: rgba(245, 245, 247, 0.78);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-filter-chip:hover,
+:root[data-vdp-theme='test-design'] .vdp-filter-btn:hover {
+  background: var(--surface-hover);
+  color: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-filter-chip.active,
+:root[data-vdp-theme='test-design'] .vdp-filter-btn.active {
+  background: var(--td-accent-bg) !important;
+  color: var(--td-accent-fg) !important;
+  border-color: transparent !important;
+  font-weight: 600;
+}
+
+/* Scrollable sticky filter panel so tall genre list doesn't force page scroll */
+:root[data-vdp-theme='test-design'] .vdp-filter-panel {
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: var(--surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+}
+
+/* Fix Favorite modal "Создать" button row layout & styling */
+:root[data-vdp-theme='test-design'] .vdp-fav-create-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-fav-create-row .vdp-settings-modal-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-fav-create-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 40px !important;
+  padding: 0 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  border-radius: 10px !important;
+  border: none !important;
+  background: var(--td-accent-bg) !important;
+  color: var(--td-accent-fg) !important;
+  font-weight: 600 !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-fav-create-btn:hover {
+  background: var(--td-accent-hover) !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-fav-quick-bookmark-btn {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+}
+
+/* Apple-style Segmented Control for Settings Modal */
+:root[data-vdp-theme='test-design'] .vdp-td-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  gap: 2px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-segmented-btn {
+  border: none;
+  background: transparent;
+  color: rgba(245, 245, 247, 0.65);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-td-segmented-btn.active {
+  background: #ffffff;
+  color: #0b0b0e;
+  font-weight: 600;
+}
+
+/* ─── 5. Profile & Friends: Editorial Layout (No Bento Cages, No Yellow, No Dashed Slots) ─── */
+
+:root[data-vdp-theme='test-design'] .vdp-profile-shell {
+  padding-top: 28px;
+}
+
+/* Compact header when no custom banner is set */
+:root[data-vdp-theme='test-design'] .vdp-profile-header-block.is-no-banner {
+  padding-top: 12px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-header-block.is-no-banner .vdp-profile-identity-row {
+  margin-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+  align-items: center;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-header-block.is-no-banner .vdp-profile-avatar-ring {
+  width: 84px;
+  height: 84px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-header-block.is-no-banner .vdp-profile-bio {
+  margin-left: 0;
+  margin-top: 14px;
+}
+
+/* Replace yellow/gold buttons across Profile & Friends with unified monochrome white */
+:root[data-vdp-theme='test-design'] .vdp-profile-gold-btn {
+  background: var(--td-accent-bg) !important;
+  color: var(--td-accent-fg) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-gold-btn:hover:not(:disabled) {
+  background: var(--td-accent-hover) !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-gold-btn.secondary {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Profile focus rings: neutral white instead of amber */
+:root[data-vdp-theme='test-design'] .vdp-profile-input:focus {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: none !important;
+}
+
+/* Profile Tab Bar: clean underline navigation */
+:root[data-vdp-theme='test-design'] .vdp-profile-tabbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 10px;
+  gap: 6px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-tabbar-item {
+  border-radius: 8px;
+  border: none;
+  color: rgba(245, 245, 247, 0.6);
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-tabbar-item.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Stats Strip: clean horizontal metric bar without Bento box or vertical dividers */
+:root[data-vdp-theme='test-design'] .vdp-profile-stats-strip {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 22px !important;
+  gap: 28px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-strip-cell {
+  border-right: none !important;
+  align-items: flex-start;
+  text-align: left;
+  padding: 4px 0 !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-strip-value {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-strip-label {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Remove Bento boxes around Profile & Friends sections */
+:root[data-vdp-theme='test-design'] .vdp-profile-card {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  padding: 8px 0 12px !important;
+  box-shadow: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-card:last-child {
+  border-bottom: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Weekly activity bars & achievement progress: monochrome crisp white instead of yellow */
+:root[data-vdp-theme='test-design'] .vdp-profile-weekly-bar:not(.zero),
+:root[data-vdp-theme='test-design'] .vdp-profile-bar-col-fill,
+:root[data-vdp-theme='test-design'] .vdp-profile-week-bar-fill,
+:root[data-vdp-theme='test-design'] .vdp-profile-ach-progress-fill,
+:root[data-vdp-theme='test-design'] .vdp-profile-hist-progress-fill {
+  background: rgba(255, 255, 255, 0.84) !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-weekly-bar:not(.zero):hover {
+  background: #ffffff !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-weekly-val.gold,
+:root[data-vdp-theme='test-design'] .vdp-profile-meta-streak,
+:root[data-vdp-theme='test-design'] .vdp-profile-streak-accent {
+  color: #f5f5f7 !important;
+}
+
+/* Refine Lists stacked bar & legend dots from neon Tailwind traffic-light to muted editorial tones */
+:root[data-vdp-theme='test-design'] .vdp-profile-seg.watching,
+:root[data-vdp-theme='test-design'] .vdp-profile-legend-dot.watching {
+  background: #6ee7b7 !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-seg.planned,
+:root[data-vdp-theme='test-design'] .vdp-profile-legend-dot.planned {
+  background: #93c5fd !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-seg.completed,
+:root[data-vdp-theme='test-design'] .vdp-profile-legend-dot.completed {
+  background: #facc15 !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-seg.dropped,
+:root[data-vdp-theme='test-design'] .vdp-profile-legend-dot.dropped {
+  background: #fda4af !important;
+}
+
+/* Achievements: remove AI radial glow halos */
+:root[data-vdp-theme='test-design'] .vdp-profile-achievement-card {
+  background: var(--surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 14px !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-achievement-card.creator,
+:root[data-vdp-theme='test-design'] .vdp-profile-achievement-card.beta,
+:root[data-vdp-theme='test-design'] .vdp-profile-achievement-card.pink {
+  background-image: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-ach-ring {
+  box-shadow: none !important;
+}
+
+/* Replace dashed empty states with calm typography */
+:root[data-vdp-theme='test-design'] .vdp-profile-dashed-empty {
+  border: none !important;
+  background: transparent !important;
+  padding: 18px 0 !important;
+  text-align: left;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ─── Friends Tab: Circular Friend Avatars & Toolbar ─── */
+
+/* Friends toolbar: single horizontal row for tabs + search + Add Friend */
+:root[data-vdp-theme='test-design'] .vdp-profile-friends-toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-bottom: 18px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-friends-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto !important;
+  max-width: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-friends-add-icon-btn {
+  width: auto !important;
+  padding: 0 16px !important;
+  height: 38px !important;
+  gap: 6px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-pill-tabs {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  gap: 4px;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-pill-tabs::-webkit-scrollbar,
+:root[data-vdp-theme='test-design'] .vdp-episodes-drawer-seasons::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-episodes-drawer-seasons {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-friends-tab-btn {
+  border-radius: 8px;
+  padding: 7px 12px;
+}
+
+:root[data-vdp-theme='test-design'] .vdp-profile-friends-tab-btn.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Keep circular friend avatars clean & well-spaced */
+:root[data-vdp-theme='test-design'] .vdp-profile-friends-tiles {
+  gap: 20px;
+}
+
+/* Mobile-only UI elements hidden on desktop */
+:root[data-vdp-theme='test-design'] .vdp-td-mobile-tabbar,
+:root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-backdrop,
+:root[data-vdp-theme='test-design'] .vdp-td-mobile-filter-toggle {
+  display: none;
+}
+
+
+/* ==========================================================================
+   V2 Variant: Clean Apple TV+ Minimalism (after the 7 fixes, without extra
+   Liquid Glass droplets, cursor refraction, or card color halos)
+   ========================================================================== */
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] {
+  --td-glass-border: rgba(255, 255, 255, 0.07);
+  --td-glass-specular: none;
+}
+
+/* Completely disable Liquid Glass & backdrop-filter in V2 — clean solid dark surfaces */
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-glass-bar,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-glass-bar-surface,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-glass,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-glass-surface {
+  background: #141419 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-account-popover,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-watch-status-menu,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-modal-card,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-preplay-modal,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-fav-modal,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-random-modal,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-profile-modal {
+  background: #16161c !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.65) !important;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-search-box {
+  background: #0e0e12;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: none;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-search-box:hover,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-search-box:focus-within {
+  background: #101015;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-card-rating,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-continue-ep-badge,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-profile-feed-badge {
+  background: rgba(11, 11, 14, 0.88);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-glass-surface::after,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-glass::before,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-aside-cursor-glow,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-ambient-glow,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-card-glow {
+  display: none !important;
+}
+
+/* Calm flat sidebar items (no glass capsules or cursor refraction) */
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-nav,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-footer {
+  gap: 2px;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-item {
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  color: rgba(245, 245, 247, 0.72);
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-random-wrap {
+  border-radius: 12px;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-item::before,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-item::after {
+  display: none !important;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: transparent;
+  box-shadow: none;
+  color: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-item.active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+  color: #ffffff;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-collapse-tab,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-sidebar-toggle-btn {
+  background: rgba(24, 24, 30, 0.9) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
+/* Crisp 10px minimal buttons instead of 999px Liquid Glass droplets */
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-hero-btn-primary,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-btn-primary,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-auth-submit-btn {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-hero-btn-secondary,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-btn-secondary {
+  border-radius: 10px !important;
+  background: #202028 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-hero-btn-secondary:hover,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-btn-secondary:hover {
+  background: #2a2a34 !important;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-row-arrow-btn,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-detail-back-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-row-arrow-btn:hover,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-detail-back-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-hero-dots {
+  background: rgba(14, 14, 18, 0.82);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Standard shelf spacing without halo expansion padding */
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-category-row,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-continue-row {
+  padding: 4px 36px 10px 0;
+  margin: 0;
+}
+
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-card-poster-wrap,
+:root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-continue-poster-wrap {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+/* ==========================================================================
+   Mobile Interface (v2 & Liquid Glass) — <= 820px / <= 640px / <= 400px
+   Strictly scoped to :root[data-vdp-theme='test-design']
+   ========================================================================== */
+
+@media (max-width: 820px), (max-width: 960px) and (max-height: 480px) {
+  /* Prevent accidental horizontal page drift */
+  :root[data-vdp-theme='test-design'],
+  :root[data-vdp-theme='test-design'] body,
+  :root[data-vdp-theme='test-design'] #root,
+  :root[data-vdp-theme='test-design'] .vdp-home,
+  :root[data-vdp-theme='test-design'] .vdp-home-layout,
+  :root[data-vdp-theme='test-design'] .vdp-home-main,
+  :root[data-vdp-theme='test-design'] .vdp-detail {
+    overflow-x: clip !important;
+    max-width: 100vw;
+  }
+
+  /* Hide desktop sidebar completely on mobile (replaced by bottom tab bar + menu sheet) */
+  :root[data-vdp-theme='test-design'] .vdp-sidebar {
+    display: none !important;
+  }
+
+  /* ── 1. Mobile Sticky Header (Logo + Account row, full-width Search row) ── */
+  :root[data-vdp-theme='test-design'] .vdp-home-header {
+    padding: 0 12px 12px !important;
+    margin-bottom: 0 !important;
+    top: 0;
+    z-index: 60;
+    background: linear-gradient(180deg, rgba(11, 11, 15, 0.94) 0%, rgba(11, 11, 15, 0.72) 72%, transparent 100%);
+  }
+
+  :root[data-vdp-theme='test-design'][data-vdp-menu-layout='floating'] .vdp-home-header {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-home-header-inner {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-glass-bar,
+  :root[data-vdp-theme='test-design'] .vdp-glass-bar-surface {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+    border-radius: 0 0 20px 20px !important;
+    border-top: none !important;
+    overflow: visible !important;
+  }
+
+  :root[data-vdp-theme='test-design'][data-vdp-menu-layout='floating'] .vdp-glass-bar,
+  :root[data-vdp-theme='test-design'][data-vdp-menu-layout='floating'] .vdp-glass-bar-surface {
+    border-radius: 20px !important;
+    border-top: 1px solid var(--td-glass-border) !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-glass-bar-surface .vdp-glass-surface-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-header-left {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-account-btn {
+    min-width: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-glass-bar .vdp-search-box {
+    grid-column: 1 / -1 !important;
+    order: 3 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    height: 42px;
+    padding: 0 6px 0 12px !important;
+    gap: 6px;
+    border-radius: 14px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-input {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-clear,
+  :root[data-vdp-theme='test-design'] .vdp-search-filter-trigger {
+    min-width: 34px !important;
+    min-height: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+
+  /* ── 2. Mobile Bottom Navigation Bar (iOS 26 Liquid Glass / V2 Minimal) ── */
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tabbar {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    gap: 2px;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    padding: 6px;
+    border-radius: 26px;
+    background: rgba(20, 20, 26, 0.72);
+    backdrop-filter: blur(28px) saturate(1.9);
+    -webkit-backdrop-filter: blur(28px) saturate(1.9);
+    border: 1px solid var(--td-glass-border);
+    box-shadow:
+      0 14px 38px rgba(0, 0, 0, 0.58),
+      var(--td-glass-specular);
+  }
+
+  :root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-mobile-tabbar {
+    background: #141419;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.56);
+    border-radius: 20px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    padding: 6px 2px;
+    border-radius: 20px;
+    border: none;
+    background: transparent;
+    color: rgba(245, 245, 247, 0.62);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s var(--td-spring);
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tab span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tab:active {
+    transform: scale(0.94);
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tab.active {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  :root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-mobile-tab {
+    border-radius: 14px;
+  }
+
+  :root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-mobile-tab.active {
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+  }
+
+  /* ── 3. Mobile Slide-Up Menu Sheet ── */
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-backdrop {
+    display: flex !important;
+    align-items: flex-end;
+    justify-content: center;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    animation: vdpTdFadeIn 0.18s ease-out;
+  }
+
+  :root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-mobile-sheet-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.68);
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet {
+    width: 100%;
+    max-width: 440px;
+    max-height: 82dvh;
+    overflow-y: auto;
+    border-radius: 26px;
+    padding: 10px 16px 18px;
+    background: rgba(22, 22, 28, 0.86);
+    backdrop-filter: blur(32px) saturate(1.8);
+    -webkit-backdrop-filter: blur(32px) saturate(1.8);
+    border: 1px solid var(--td-glass-border);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.72),
+      var(--td-glass-specular);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: vdpTdSheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-vdp-theme='test-design'][data-vdp-variant='v2'] .vdp-td-mobile-sheet {
+    background: #16161c;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72);
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.24);
+    margin: 2px auto 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 2px 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(245, 245, 247, 0.88);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(245, 245, 247, 0.9);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.16s ease, transform 0.18s var(--td-spring);
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-tile:active {
+    transform: scale(0.97);
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-tile.active {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(245, 245, 247, 0.86);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: background 0.16s ease;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-row:hover,
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet-row.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  /* ── 4. Home Container, Spacing & Back-to-Top ── */
+  :root[data-vdp-theme='test-design'] .vdp-home-container {
+    padding: 10px 14px calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 28px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-scroll-top-btn {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 14px !important;
+    z-index: 80;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-scroll-top-btn span {
+    display: none !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-scroll-top-glass-inner {
+    padding: 0 !important;
+    width: 40px !important;
+    height: 40px !important;
+    justify-content: center;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail .vdp-scroll-top-btn {
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-legal-footer {
+    padding-right: 0 !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-home-footer {
+    padding-right: 54px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-footer-link,
+  :root[data-vdp-theme='test-design'] .vdp-footer-version-anchor {
+    min-height: 40px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* ── 5. Hero Banner (No Dot/Button Overlap) ── */
+  :root[data-vdp-theme='test-design'] .vdp-td-hero {
+    min-height: 360px !important;
+    height: clamp(360px, 52svh, 460px) !important;
+    border-radius: 18px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 20px 18px !important;
+    gap: 10px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-title {
+    font-size: clamp(24px, 7vw, 32px) !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-overview {
+    display: none !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-actions {
+    width: 100%;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-btn-primary,
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-btn-secondary {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px !important;
+    font-size: 14px;
+  }
+
+  /* Move slide indicator dots to top-right on mobile so they NEVER overlap CTA buttons */
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-dots {
+    top: 12px !important;
+    right: 12px !important;
+    bottom: auto !important;
+    padding: 2px 6px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-dot {
+    min-width: 30px;
+    min-height: 32px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-dot.active {
+    min-width: 36px;
+  }
+
+  /* ── 6. Horizontal Shelves & Category Grids ── */
+  :root[data-vdp-theme='test-design'] .vdp-row-title,
+  :root[data-vdp-theme='test-design'] .vdp-continue-title {
+    font-size: 18px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-category-row,
+  :root[data-vdp-theme='test-design'] .vdp-continue-row,
+  :root[data-vdp-theme='test-design'] .vdp-detail-similar-row {
+    padding: 16px 18px 12px 0 !important;
+    margin: -10px 0 -4px 0 !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-category-row::-webkit-scrollbar,
+  :root[data-vdp-theme='test-design'] .vdp-continue-row::-webkit-scrollbar,
+  :root[data-vdp-theme='test-design'] .vdp-detail-similar-row::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  /* ── 7. Search & Collapsible Filters on Mobile ── */
+  :root[data-vdp-theme='test-design'] .vdp-search-stage .vdp-search-box-centered {
+    height: 44px;
+    padding: 0 6px 0 14px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-filter-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-filter-reset {
+    min-height: 38px;
+    padding: 0 10px;
+    border: none;
+    background: transparent;
+    color: rgba(245, 245, 247, 0.72);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-filter-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--td-glass-border);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-filter-toggle.active,
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-filter-toggle.has-filters {
+    background: var(--td-accent-bg);
+    color: var(--td-accent-fg);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-split {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-filters-col {
+    display: none !important;
+    position: static !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    order: -1 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-filters-col.is-mobile-open {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 120 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100dvh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: #101014 !important;
+    overflow: hidden !important;
+  }
+
+  :root[data-vdp-theme='test-design']:has(.vdp-search-filters-col.is-mobile-open) .vdp-td-mobile-tabbar {
+    display: none !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-filters-col.is-mobile-open .vdp-search-filters-header {
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: #101014;
+    flex-shrink: 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-filters-col.is-mobile-open .vdp-search-filters-close {
+    display: inline-flex;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-filters-col.is-mobile-open .vdp-search-filters-scroll {
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-filters-col.is-mobile-open .vdp-search-filters-footer {
+    display: grid !important;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: #14141a;
+    flex-shrink: 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-filters-footer-reset,
+  :root[data-vdp-theme='test-design'] .vdp-search-filters-footer-apply {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-random-chip {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-search-year-input {
+    min-height: 40px;
+    font-size: 16px;
+  }
+
+  /* ── 8. Detail Screen — Full Vertical Stack, Zero Clipping ── */
+  :root[data-vdp-theme='test-design'] .vdp-detail {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-header {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    padding: 6px 16px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    z-index: 10 !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-back-btn {
+    min-width: 42px !important;
+    min-height: 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-hero {
+    padding: 14px 16px 24px !important;
+    min-height: auto !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-hero-content {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-poster-wrap {
+    width: min(196px, 54vw) !important;
+    margin: 0 auto !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-info {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 12px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-title {
+    font-size: clamp(24px, 6.8vw, 32px) !important;
+    line-height: 1.12 !important;
+    text-align: center !important;
+    width: 100% !important;
+    word-break: break-word;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-meta-row,
+  :root[data-vdp-theme='test-design'] .vdp-detail-ratings,
+  :root[data-vdp-theme='test-design'] .vdp-detail-genres {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-orig-title {
+    margin-right: 0 !important;
+    width: 100%;
+    text-align: center;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-orig-title + .vdp-detail-meta-pill::before,
+  :root[data-vdp-theme='test-design'] .vdp-detail-orig-title + .vdp-detail-meta-pill-btn::before {
+    display: none !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-actions {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-top: 4px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-actions .vdp-btn-primary {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    justify-content: center !important;
+    padding: 0 20px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-actions .vdp-btn-secondary,
+  :root[data-vdp-theme='test-design'] .vdp-detail-actions .vdp-watch-status-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-actions .vdp-btn-secondary {
+    min-height: 44px !important;
+    padding: 0 12px !important;
+    justify-content: center !important;
+    font-size: 13.5px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-actions > button.vdp-btn-secondary:last-child:nth-child(even) {
+    grid-column: 1 / -1 !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-user-star-btn {
+    width: 34px !important;
+    height: 36px !important;
+    min-width: 34px !important;
+    min-height: 36px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-meta-pill-btn,
+  :root[data-vdp-theme='test-design'] .vdp-genre-tag-btn {
+    min-height: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-overview {
+    width: 100% !important;
+    text-align: left !important;
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+    margin-top: 4px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-episodes-section,
+  :root[data-vdp-theme='test-design'] .vdp-detail-similar-section,
+  :root[data-vdp-theme='test-design'] .vdp-detail-universe-section {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-season-tab {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  /* ── 9. Settings Screen (/settings) — Zero Overflow, Clean Stacked Controls ── */
+  :root[data-vdp-theme='test-design'] .vdp-settings-page {
+    padding: 8px 0 24px !important;
+    gap: 16px !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-settings-page-title {
+    font-size: 24px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-settings-tabbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    gap: 6px !important;
+    padding-bottom: 10px !important;
+    max-width: 100% !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-settings-tabbar::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-settings-tab-item {
+    min-height: 40px !important;
+    padding: 0 14px !important;
+    flex-shrink: 0;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-settings-row-wrap,
+  :root[data-vdp-theme='test-design'] .vdp-toggle-row:has(.vdp-td-segmented) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-toggle-row:has(.vdp-td-segmented) > div:first-child {
+    width: 100%;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-segmented,
+  :root[data-vdp-theme='test-design'] .vdp-settings-segmented-wrap {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-segmented-btn {
+    flex: 1 1 auto !important;
+    min-height: 38px !important;
+    padding: 8px 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-settings-page .vdp-profile-gold-btn,
+  :root[data-vdp-theme='test-design'] .vdp-settings-page .vdp-profile-dark-btn,
+  :root[data-vdp-theme='test-design'] .vdp-settings-page .vdp-profile-danger-outline-btn {
+    min-height: 44px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-ios-switch {
+    position: relative;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-ios-switch::before {
+    content: '';
+    position: absolute;
+    inset: -6px -4px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-profile-input,
+  :root[data-vdp-theme='test-design'] .vdp-settings-modal-input {
+    font-size: 16px !important;
+  }
+
+  /* ── 10. Profile Screen Mobile Polish ── */
+  :root[data-vdp-theme='test-design'] .vdp-profile-shell,
+  :root[data-vdp-theme='test-design'] .vdp-version-page {
+    padding: 16px 14px calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-profile-tabbar {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+    padding-right: 20px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-profile-tabbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-profile-stats-strip {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-profile-stats-strip > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-profile-friends-toolbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-profile-friends-toolbar-right {
+    width: 100% !important;
+    flex-wrap: wrap;
+  }
+
+  /* ── 11. Auth Screen & Modals Mobile Polish ── */
+  :root[data-vdp-theme='test-design'] .vdp-auth-page {
+    padding: 16px 14px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-auth-card {
+    padding: 20px 18px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-wip-back-btn {
+    min-height: 40px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-auth-tab {
+    min-height: 42px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-auth-input {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-auth-password-toggle {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-modal-card,
+  :root[data-vdp-theme='test-design'] .vdp-preplay-modal,
+  :root[data-vdp-theme='test-design'] .vdp-fav-modal,
+  :root[data-vdp-theme='test-design'] .vdp-random-modal,
+  :root[data-vdp-theme='test-design'] .vdp-profile-modal {
+    width: calc(100vw - 24px) !important;
+    max-height: 86dvh !important;
+    overflow-y: auto !important;
+    border-radius: 22px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Make all 4 Settings tabs immediately visible in a balanced 2x2 grid */
+  :root[data-vdp-theme='test-design'] .vdp-settings-tabbar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    overflow: visible !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-settings-tab-item {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  /* Hide desktop shelf scroll arrows on phones — native swipe is cleaner */
+  :root[data-vdp-theme='test-design'] .vdp-row-arrows,
+  :root[data-vdp-theme='test-design'] .vdp-td-season-arrows {
+    display: none !important;
+  }
+
+  /* Compact poster cards on narrow phones so ~2.3 cards are visible per shelf */
+  :root[data-vdp-theme='test-design'] .vdp-category-row .vdp-card,
+  :root[data-vdp-theme='test-design'] .vdp-continue-row .vdp-continue-card,
+  :root[data-vdp-theme='test-design'] .vdp-detail-similar-row .vdp-card {
+    width: 142px !important;
+    min-width: 142px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-episodes-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Player mobile touch ergonomics */
+  :root[data-vdp-theme='test-design'] .vdp-bottom-bar {
+    padding: 14px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-top-bar {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-icon-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-quality-btn {
+    min-height: 36px;
+    height: 36px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-volume-slider-wrap {
+    display: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  :root[data-vdp-theme='test-design'] .vdp-category-row .vdp-card,
+  :root[data-vdp-theme='test-design'] .vdp-continue-row .vdp-continue-card,
+  :root[data-vdp-theme='test-design'] .vdp-detail-similar-row .vdp-card {
+    width: 130px !important;
+    min-width: 130px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tabbar {
+    left: 8px;
+    right: 8px;
+    padding: 5px 4px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tab {
+    font-size: 10px;
+  }
+}
+
+/* Landscape smartphones (e.g. 844x390): keep 1-row compact header & short hero/detail so primary CTAs stay above the fold */
+@media (max-width: 960px) and (max-height: 480px) {
+  :root[data-vdp-theme='test-design'] .vdp-home-header {
+    padding: 6px 12px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-glass-bar-surface .vdp-glass-surface-content {
+    grid-template-columns: auto minmax(200px, 1fr) auto !important;
+    gap: 10px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-glass-bar .vdp-search-box {
+    grid-column: auto !important;
+    order: 0 !important;
+    height: 36px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero {
+    min-height: 215px !important;
+    height: auto !important;
+    max-height: 245px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-content {
+    padding: 14px 16px !important;
+    gap: 8px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-title {
+    font-size: 22px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-hero-overview {
+    display: none !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-detail-hero {
+    min-height: 220px !important;
+    padding: 10px 16px 16px !important;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tabbar {
+    bottom: 6px;
+    padding: 4px 6px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-tab {
+    min-height: 40px;
+    padding: 4px 2px;
+  }
+
+  :root[data-vdp-theme='test-design'] .vdp-td-mobile-sheet {
+    max-height: 88dvh;
+  }
+}
+
+@keyframes vdpTdFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vdpTdSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

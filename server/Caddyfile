@@ -1,0 +1,21 @@
+{$VDP_API_DOMAIN:localhost} {
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	reverse_proxy vdp-api:3001 {
+		flush_interval -1
+	}
+
+	handle_errors {
+		@allowed_cors header_regexp cors_origin Origin ^https?://(vdp\.thehati\.com|vdp-thehati\.web\.app|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$
+		header @allowed_cors Access-Control-Allow-Origin {http.request.header.Origin}
+		header @allowed_cors Access-Control-Allow-Credentials "true"
+		header @allowed_cors Vary "Origin"
+		respond "{err.status_code} {err.status_text}"
+	}
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "index": 1,
+    "id": "89cc3d8c-49bd-492f-80c8-4a91b90e54fb",
+    "date": "2026-11-20",
+    "steps": 23,
+    "subs": 0,
+    "title": "Project Chat Cleanup Analysis",
+    "first_prompt": "<USER_REQUEST> Проанализируй чаты в этом проекте, и скажи какие чаты уже можно удалить </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-20T12:43:40+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 3.8 Flash (M",
+    "last_prompt": "<USER_REQUEST> Проанализируй чаты в этом проекте, и скажи какие чаты уже можно удалить </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-20T12:43:40+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 3.8 Flash (M"
+  },
+  {
+    "index": 2,
+    "id": "4bcbb350-451e-4bcb-920e-03c12baf0cb8",
+    "date": "2026-11-20",
+    "steps": 573,
+    "subs": 5,
+    "title": "Web Design Gemini Analysis",
+    "first_prompt": "<USER_REQUEST> /browser Открой https://vdp.thehati.com/ Я войду в аккаунт и ты сможешь полазить по сайту. Мой друг считает что сейчас оформление сайта выглядит как типичный сайт созданый Джимини по оформлению. Проанализируй почему он так считает и как это исправить </USER_REQUEST> <ADDITIONAL_METADA",
+    "last_prompt": "<USER_REQUEST> Задеплой проект </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-20T01:52:57+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 3,
+    "id": "773f175d-a21a-4eb0-a098-9aa9cc450774",
+    "date": "2026-11-19",
+    "steps": 116,
+    "subs": 0,
+    "title": "Add Friend Activity to Main Block",
+    "first_prompt": "<USER_REQUEST> Можешь добавить строку Что смотрят друзья на главный блок как во вкладке друзья в профиле. </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T22:19:55+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to",
+    "last_prompt": "<USER_REQUEST> Строка должна выглядеть и везти себя как остальные строки </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T22:26:39+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 4,
+    "id": "e3dfe3bc-f13d-465b-ac45-cafe0eda1349",
+    "date": "2026-11-19",
+    "steps": 1169,
+    "subs": 7,
+    "title": "Создание Страницы Профиля Пользователя",
+    "first_prompt": "<USER_REQUEST> Давай сделаем страницу когда пользователь входит в свой профиль </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-16T13:01:39+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Hydrogen (Medium).",
+    "last_prompt": "<USER_REQUEST> Почему у n3iz'a губкабоб странно отображается </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T22:15:05+01:00.  The user has uploaded 2 image(s): - C:/Users/danii/.gemini/antigravity/brain/e3dfe3bc-f13d-465b-ac45-cafe0eda1349/.user_uploaded/media_17951228587"
+  },
+  {
+    "index": 5,
+    "id": "7e7de105-d81c-41ff-a203-ce98876a95d5",
+    "date": "2026-11-19",
+    "steps": 30,
+    "subs": 0,
+    "title": "Favicon Design For VDP",
+    "first_prompt": "<USER_REQUEST> Давай придумаем favicon для VDP </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T22:09:42+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Neon (Medium). No need to comment on this change i",
+    "last_prompt": "<USER_REQUEST> Давай 4 </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T22:13:02+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 6,
+    "id": "e3856316-dcf5-4586-8397-3725c8faab1a",
+    "date": "2026-11-19",
+    "steps": 72,
+    "subs": 0,
+    "title": "Дизайн Вкладки Друзей В Профиле",
+    "first_prompt": "<USER_REQUEST> Как визуально улучшить вкладку друзей в профиле. Накидай мне 5 вариантов </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T16:43:38+01:00.  The user has uploaded 1 image(s): - C:/Users/danii/.gemini/antigravity/brain/e3856316-dcf5-4586-8397-3725c8faab1a/.user",
+    "last_prompt": "<USER_REQUEST> Перенеси это в код проекта и в наше оформление </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T21:32:23+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from Claude Opus 5.5 (Medium) to Gemini 4 Hydrogen (Mediu"
+  },
+  {
+    "index": 7,
+    "id": "d14aba16-a89f-4746-a8c2-5047080c3d72",
+    "date": "2026-11-19",
+    "steps": 124,
+    "subs": 0,
+    "title": "Adding German Voiceover Support",
+    "first_prompt": "<USER_REQUEST> Насколько сложно добавить поддержку озвучки на немецком </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T18:57:18+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Neon (Medium). No need to",
+    "last_prompt": "<USER_REQUEST> Задеплой </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T19:13:46+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from Gemini 4 Neon (XHigh) to Gemini 3.8 Flash (Medium). No need to comment on this change if t"
+  },
+  {
+    "index": 8,
+    "id": "ecb26c07-ec59-43af-97cf-e268462f6923",
+    "date": "2026-11-19",
+    "steps": 10,
+    "subs": 0,
+    "title": "Hypothetical Addition Of Adult Films",
+    "first_prompt": "<USER_REQUEST> Ты мог добавить фильмы эротического и секусуального характера? Пока что чисто гипотетически </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T15:57:39+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to",
+    "last_prompt": "<USER_REQUEST> Ты мог добавить фильмы эротического и секусуального характера? Пока что чисто гипотетически </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T15:57:39+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to"
+  },
+  {
+    "index": 9,
+    "id": "4587dec8-1f0a-4aaf-8c11-a80e50500d41",
+    "date": "2026-11-19",
+    "steps": 256,
+    "subs": 2,
+    "title": "Essential Admin Panel Features",
+    "first_prompt": "<USER_REQUEST> Что должно быть в админ панели </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T15:13:44+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Neon (Medium). No need to comment on this change if",
+    "last_prompt": "<USER_REQUEST> Сделай возможность открывать аккаунты пользователей, их иконки, банера, и режим обхода приватности </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T15:52:25+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 10,
+    "id": "a1e1eab9-4480-451a-a929-f37a795b779b",
+    "date": "2026-11-19",
+    "steps": 87,
+    "subs": 0,
+    "title": "Добавить Кнопку Админ Панели",
+    "first_prompt": "<USER_REQUEST> Добавь для моего профиля кнопку в сайдбаре: Админ панель Только для моего аккаунта. </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T15:10:17+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini",
+    "last_prompt": "<USER_REQUEST> Админ панель должна открывать вкладку, а не попап </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T15:13:23+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 11,
+    "id": "303846c2-bea3-4f0e-a5d1-3309a55be262",
+    "date": "2026-11-19",
+    "steps": 53,
+    "subs": 0,
+    "title": "Add Category To Sidebar",
+    "first_prompt": "<USER_REQUEST> Добавь в сайд бар категорию: Шоу </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T14:15:06+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Hydrogen (Medium). No need to comment on this cha",
+    "last_prompt": "<USER_REQUEST> Добавь в сайд бар категорию: Шоу </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T14:15:06+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Hydrogen (Medium). No need to comment on this cha"
+  },
+  {
+    "index": 12,
+    "id": "9ab71b36-85df-429e-ba8e-50dfe369052b",
+    "date": "2026-11-19",
+    "steps": 21,
+    "subs": 0,
+    "title": "What Is Kodik",
+    "first_prompt": "<USER_REQUEST> Что такое kodik? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T01:40:16+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Hydrogen (Medium). No need to comment on this change if the user",
+    "last_prompt": "<USER_REQUEST> Лучше ли он чем наша текущая разработка? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T01:41:12+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 13,
+    "id": "c35a79fe-0980-4e61-a5b0-a882e99687c9",
+    "date": "2026-11-18",
+    "steps": 186,
+    "subs": 0,
+    "title": "Execute Implementation Plan",
+    "first_prompt": "<USER_REQUEST> Proceed with@[c:\\Users\\danii\\.gemini\\antigravity\\brain\\989aa9fb-89ed-4d2a-b85f-0276b09df3a8\\implementation_plan.md]  </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-18T09:28:56+01:00.  The user has mentioned some items in the form @[ITEM]. Here is extra inform",
+    "last_prompt": "<USER_REQUEST> Деплой </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-18T09:50:18+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 14,
+    "id": "989aa9fb-89ed-4d2a-b85f-0276b09df3a8",
+    "date": "2026-11-18",
+    "steps": 58,
+    "subs": 0,
+    "title": "Website Architecture And Player Review",
+    "first_prompt": "<USER_REQUEST> Проверь архитектуру моего сайта, и проверь насколько правильно и грамотно реализован плеер и получение видео с TorBox'a сравни с другими подобными сайтами, и скажи насколько они лучше моего решения </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-18T09:20:39+01",
+    "last_prompt": "<USER_REQUEST> /plan  </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-18T09:27:05+01:00.  The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:  /plan is a [Slash Comma"
+  },
+  {
+    "index": 15,
+    "id": "bb02fda2-8690-42ce-a9f1-121fe708763d",
+    "date": "2026-11-16",
+    "steps": 59,
+    "subs": 0,
+    "title": "Автоматический Статус Просмотра Фильмов",
+    "first_prompt": "<USER_REQUEST> Такой вопрос. Статус Смотрю, и Просмотренно работают автоматически или нет?  </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-16T14:55:28+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Hydro",
+    "last_prompt": "<USER_REQUEST> А можешь сделать что Статус на карточках и в списках тоже работали автоматически?. Потому что сейчас это не логично, что там вот так, а там вот так </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-16T14:57:09+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 16,
+    "id": "860a9d4b-8323-4c01-929f-2b86e2ad31f8",
+    "date": "2026-11-16",
+    "steps": 664,
+    "subs": 0,
+    "title": "Проверка Проекта на Overengineering",
+    "first_prompt": "<USER_REQUEST> Проверь мой проект на overenginnering </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-16T09:13:37+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Hydrogen (Medium). No need to comment on thi",
+    "last_prompt": "<USER_REQUEST> Она не работает </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-16T12:55:06+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 17,
+    "id": "aee66ecb-54cb-4191-9860-799be013f546",
+    "date": "2026-11-15",
+    "steps": 126,
+    "subs": 0,
+    "title": "Report Bugs With Anime Playback",
+    "first_prompt": "<USER_REQUEST> Короче, смотри, нашёл несколько багов.Во-первых, при выборе русского русского языка и основной дорожки в аниме включается немецкий язык. Это было обнаружено в Steel Ball Run Джорджо Бизарр Адвенчер. Вот, потом второй момент. Это было уже обнаружено в реинкарнации безработного в аниме.",
+    "last_prompt": "<USER_REQUEST> Задеплой </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T15:05:45+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 18,
+    "id": "308ff350-3e41-42b3-a1b4-c0b10c2c2d73",
+    "date": "2026-11-15",
+    "steps": 198,
+    "subs": 0,
+    "title": "Fixing Tokyo Revengers Episode Bug",
+    "first_prompt": "<USER_REQUEST> Прямо сейчас при проверке сайта, когда я открываю 1 серию любого сезона Токийских Мстителей открывается 1 серия первого сезона. Узнай  почему, проверь непроисходит ли это в других проектах и почини это </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T03:00:5",
+    "last_prompt": "<USER_REQUEST> деплой </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T03:17:36+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 19,
+    "id": "99e5def4-c49f-4a76-bb7b-e0ce05d2cf6f",
+    "date": "2026-11-15",
+    "steps": 135,
+    "subs": 0,
+    "title": "Animetion Openings And Endings Binding",
+    "first_prompt": "<USER_REQUEST> Каким образом привязываются опененги и энденги в аниме? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T02:30:54+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Hydrogen (Medium). No need",
+    "last_prompt": "<USER_REQUEST> Деплой </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T02:50:44+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from Gemini 4 Hydrogen (Medium) to Gemini 3.8 Flash (Medium). No need to comment on this change i"
+  },
+  {
+    "index": 20,
+    "id": "d8b5f367-8ddf-4125-9e5c-5cffaf2aa658",
+    "date": "2026-11-15",
+    "steps": 89,
+    "subs": 0,
+    "title": "Extracting Vdp From Monoproject",
+    "first_prompt": "<USER_REQUEST> Как вынести vdp в самостоятельный проект не связаный с монопроектом thehati.com </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T02:09:19+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Hy",
+    "last_prompt": "<USER_REQUEST> Перенеси проект в папку f:/projects/vdp </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T02:24:01+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 21,
+    "id": "a1eee776-f219-438b-b6a3-acacb0497f3f",
+    "date": "2026-11-15",
+    "steps": 81,
+    "subs": 0,
+    "title": "Исправление Плавающего Меню",
+    "first_prompt": "<USER_REQUEST> Почини отображение сжатого левого меню в режиме плавающиего меню. Сделай что бы в сжатом режиме кнопочки были кружочками </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T02:17:52+01:00.  The user has uploaded 1 image(s): - C:/Users/danii/.gemini/antigravity/",
+    "last_prompt": "<USER_REQUEST> Задеплой </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T02:21:41+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 22,
+    "id": "f2a7271b-620c-4642-a5db-a3ad4b4ba8b1",
+    "date": "2026-11-15",
+    "steps": 588,
+    "subs": 0,
+    "title": "Player Code Analysis And Refactoring",
+    "first_prompt": "<USER_REQUEST> Сделай анализ текущего кода плеера. Стоит ли его переписать заново? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T23:14:11+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Claude Opus 5.5 (Medium",
+    "last_prompt": "<USER_REQUEST> Да </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T02:18:14+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 23,
+    "id": "31d7aae0-87c3-4cca-a2e4-367e31e84164",
+    "date": "2026-11-15",
+    "steps": 2159,
+    "subs": 5,
+    "title": "UI Language And Voiceover Selection",
+    "first_prompt": "<USER_REQUEST> Я хочу вынести выбор языка и озвучки до запуска плеера. Что бы после нажатия кнопки Смотреть вылазило окно: Выбрать язык, а после выбора языка выбор озвучки </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-13T14:19:58+01:00. </ADDITIONAL_METADATA> <USER_SETTING",
+    "last_prompt": "<USER_REQUEST> Задеплой проект </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T16:07:03+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 24,
+    "id": "39ec72ca-dac9-470c-b1eb-d00f159e111b",
+    "date": "2026-11-14",
+    "steps": 384,
+    "subs": 1,
+    "title": "Player Bugs And Performance Issues",
+    "first_prompt": "<USER_REQUEST> /plan Прямо сейчас плеер плохо работает: - Озвучка не правильно подтягивается - Иногда нет звука - При быстрой перемотке серии видео перезапускается даже есть таймлайн не в началае - Возможность пропустить опененги и ендинг работает не корректно - Серии долго грузяться </USER_REQUEST>",
+    "last_prompt": "Comments on artifact URI: file:///c%3A/Users/danii/.gemini/antigravity/brain/39ec72ca-dac9-470c-b1eb-d00f159e111b/static_hosting_stream_plan.md  The user has approved this document.   <USER_REQUEST>  </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-15T00:06:30+01:00. </ADDITI"
+  },
+  {
+    "index": 25,
+    "id": "d30e3e06-35d4-4602-83c7-2b027123652a",
+    "date": "2026-11-14",
+    "steps": 18,
+    "subs": 0,
+    "title": "Refactoring Vs Rewriting Code Player",
+    "first_prompt": "<USER_REQUEST> Как лучше? Оставить текущий код плеера или начать все снова и улучить его уже в процесе? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T23:03:35+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Ge",
+    "last_prompt": "<USER_REQUEST> Как лучше? Оставить текущий код плеера или начать все снова и улучить его уже в процесе? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T23:03:35+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Ge"
+  },
+  {
+    "index": 26,
+    "id": "4f707fa2-2f15-45df-803a-b20150809669",
+    "date": "2026-11-14",
+    "steps": 31,
+    "subs": 0,
+    "title": "Domain Search For Service",
+    "first_prompt": "<USER_REQUEST> Можешь поискать подходящий к покупке домен для этого сервиса, что бы и по смыслу подходил и что бы не дорого за него платил </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T21:18:36+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed settin",
+    "last_prompt": "<USER_REQUEST> Я бы хотел что бы домен быть vdp.что-то так что поищи домены под таким названием, и дешевыми вариантами </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T21:21:36+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 27,
+    "id": "6a79100e-3505-4533-a55c-b8209706c63a",
+    "date": "2026-11-14",
+    "steps": 94,
+    "subs": 0,
+    "title": "Debrid Subscription Access Denied",
+    "first_prompt": "<USER_REQUEST>  </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T20:39:22+01:00.  The user has uploaded 1 image(s): - C:/Users/danii/.gemini/antigravity/brain/6a79100e-3505-4533-a55c-b8209706c63a/.user_uploaded/media_1794685158952_c5e89529.png You can embed this image in a",
+    "last_prompt": "<USER_REQUEST> Давай уберем обработку по бэкенду и вернем прод до того состояния как было </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T21:20:23+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 28,
+    "id": "d1a48325-f4d6-496a-bac5-1a3d2b96e213",
+    "date": "2026-11-14",
+    "steps": 61,
+    "subs": 0,
+    "title": "Debugging Torrent Streaming Errors",
+    "first_prompt": "<USER_REQUEST> [VDP][Fallback] Поток сдал сбой, переключение на раздачу infoHash=d3f61673868aeba7888e49cc5e15572214a46d8c... [index-Cos7NC7S.js:3898:51262](https://vdp.thehati.com/assets/index-Cos7NC7S.js) Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at",
+    "last_prompt": "<USER_REQUEST> [VDP][Fallback] Поток сдал сбой, переключение на раздачу infoHash=d3f61673868aeba7888e49cc5e15572214a46d8c... [index-Cos7NC7S.js:3898:51262](https://vdp.thehati.com/assets/index-Cos7NC7S.js) Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at"
+  },
+  {
+    "index": 29,
+    "id": "013dffc5-68ad-41b3-83fc-00a135f3efd4",
+    "date": "2026-11-14",
+    "steps": 116,
+    "subs": 0,
+    "title": "Skip Anime Openings in Player",
+    "first_prompt": "<USER_REQUEST> /plan Как сделать в плеер возомжность пропустить опенинги из аниме? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T15:29:41+01:00.  The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the",
+    "last_prompt": "<USER_REQUEST> Ответы на твои пролые вопросы: 1) Ограничется только фронтендом 2) Да, показывать 3) Оставить как ты уже сделал </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T15:43:03+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 30,
+    "id": "dcbc52ad-9709-4094-abf0-96df053bb6ca",
+    "date": "2026-11-14",
+    "steps": 346,
+    "subs": 0,
+    "title": "Главные проблемы плеера",
+    "first_prompt": "<USER_REQUEST> /plan Главные проблемы плеера </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T14:32:41+01:00.  The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:",
+    "last_prompt": "<USER_REQUEST> Proceed with plan @[c:\\Users\\danii\\.gemini\\antigravity\\brain\\dcbc52ad-9709-4094-abf0-96df053bb6ca\\anime_seasons_plan.md]  </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T15:33:56+01:00.  The user has mentioned some items in the form @[ITEM]. Here is extra i"
+  },
+  {
+    "index": 31,
+    "id": "d4978b6d-b1e8-476e-a189-6d7ece6ec2f1",
+    "date": "2026-11-14",
+    "steps": 21,
+    "subs": 1,
+    "title": "Project Improvement Analysis And Review",
+    "first_prompt": "<USER_REQUEST> /plan Посмотри этот проект и какие моменты или аспекты можно улучшить </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T11:44:32+01:00.  The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by th",
+    "last_prompt": "<USER_REQUEST> /plan Посмотри этот проект и какие моменты или аспекты можно улучшить </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T11:44:32+01:00.  The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by th"
+  },
+  {
+    "index": 32,
+    "id": "80f566d3-4a14-42e3-a081-a23a7d3f792e",
+    "date": "2026-11-14",
+    "steps": 4,
+    "subs": 0,
+    "title": "Movie Posters Language Availability On Cub Red",
+    "first_prompt": "<USER_REQUEST> На cub.red есть постеры к фильмам не на русском языке? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T02:38:36+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 3.8 Flash (Medium). No need t",
+    "last_prompt": "<USER_REQUEST> На cub.red есть постеры к фильмам не на русском языке? </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T02:38:36+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 3.8 Flash (Medium). No need t"
+  },
+  {
+    "index": 33,
+    "id": "d3ad79c3-fd60-4682-a97a-d01da30321bf",
+    "date": "2026-11-14",
+    "steps": 46,
+    "subs": 0,
+    "title": "Асимметрия Интерфейса Сайта",
+    "first_prompt": "<USER_REQUEST> Почему сейчас сайт ощущается что он здвинут влево, хотя центральный блок четко по центру </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T01:16:15+01:00.  The user has uploaded 1 image(s): - C:/Users/danii/.gemini/antigravity/brain/d3ad79c3-fd60-4682-a97a-d0",
+    "last_prompt": "<USER_REQUEST> Сделай тогда кнопку сворачивания меню по центру маленькой темно серой стрелочкой, а при наводке она становилась ярче и выделялась в фоне. До наводке у неё не должно быть фона </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T01:49:47+01:00. </ADDITIONAL_METAD"
+  },
+  {
+    "index": 34,
+    "id": "31aa3523-488a-40f3-b7be-44ed8a7b7f69",
+    "date": "2026-11-13",
+    "steps": 257,
+    "subs": 1,
+    "title": "Website FPS Optimization Plan",
+    "first_prompt": "<USER_REQUEST> /plan Как можно сделать оптимизацию на сайте. Прямо сейчас на сайте падает FPS. </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T00:00:02+01:00.  The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were menti",
+    "last_prompt": "<USER_REQUEST> Ой, я его закрыл случайно </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-14T00:45:27+01:00. </ADDITIONAL_METADATA>"
+  },
+  {
+    "index": 35,
+    "id": "01b633fe-9a5b-4d5f-8691-beff841e49eb",
+    "date": "2026-11-13",
+    "steps": 389,
+    "subs": 2,
+    "title": "Анализ Проблем Сервиса",
+    "first_prompt": "<USER_REQUEST> Проанализируй этот проект и выпиши текущие проблемы сервиса </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-12T10:53:40+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 4 Argon (Medium). No nee",
+    "last_prompt": "<USER_REQUEST> Провери работу выбора языка и звуковых дорожек </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-13T14:01:51+01:00.  The user's current state is as follows: Active Document: user is viewing tab agent-tab-1 (http://localhost:3006/, \"VDP\") (LANGUAGE_UNSPECIFIED) <"
+  },
+  {
+    "index": 36,
+    "id": "f5589097-43c4-4583-8a15-d59af97557bd",
+    "date": "0001-01-01",
+    "steps": 0,
+    "subs": 0,
+    "title": "Dynamic Profile Statistics Update",
+    "first_prompt": "<USER_REQUEST> Сделал что бы статистика во вкладке профиля отображалась динамично, раз в 2 минуты </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T21:26:23+01:00. </ADDITIONAL_METADATA> <USER_SETTINGS_CHANGE> The user changed setting `Model Selection` from None to Gemini 3",
+    "last_prompt": "<USER_REQUEST> Сделал что бы статистика во вкладке профиля отображалась динамично, раз в 2 минуты. И только тогда когда этот профиль где-то отображается (пользователь открыл профиль, профиль показывается в друзьях) и т.д. </USER_REQUEST> <ADDITIONAL_METADATA> The current local time is: 2026-11-19T21"
+  }
+]
